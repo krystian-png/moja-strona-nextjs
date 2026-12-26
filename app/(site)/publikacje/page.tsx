@@ -1,3 +1,4 @@
+import Image from "next/image"
 import type { Metadata } from "next"
 import Link from "next/link"
 import Script from "next/script"
@@ -18,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
 const publikacje = [
   {
     wydawca: "Buduj E-Commerce",
+    image: "/images/publikacje/sorter.webp",
     data: "2026-12-02",
     dataOpis: "2 grudnia 2026",
     tytul: "PKD 2025 w e-commerce. Skutki reformy w pigułce",
@@ -26,6 +28,7 @@ const publikacje = [
   },
   {
     wydawca: "Transport Manager",
+    image: "/images/publikacje/port.webp",
     data: "2026-11-16",
     dataOpis: "16 listopada 2026",
     tytul: "Reforma PKD 2025 w transporcie, spedycji i logistyce",
@@ -35,6 +38,7 @@ const publikacje = [
   },
   {
     wydawca: "ITwiz",
+    image: "/images/publikacje/it.webp",
     data: "2026-11-09",
     dataOpis: "9 listopada 2026",
     tytul: "Branże IT i e-commerce z nieaktualnymi kodami PKD. Automatyczna migracja może zaskoczyć firmy",
@@ -43,6 +47,7 @@ const publikacje = [
   },
   {
     wydawca: "Wiadomości Handlowe",
+    image: "/images/publikacje/sektor-0.webp",
     data: "2026-11-03",
     dataOpis: "3 listopada 2026",
     tytul: "Zamieszanie z reformą PKD. Elektromarkety lada chwila „staną się” sprzedawcami odzieży!",
@@ -51,6 +56,7 @@ const publikacje = [
   },
   {
     wydawca: "Inżynier Budownictwa",
+    image: "/images/publikacje/sektor-1.webp",
     data: "2026-10-27",
     dataOpis: "27 października 2026",
     tytul: "PKD w branży budowlanej. Czas na aktualizację kodów do końca 2026 roku",
@@ -97,50 +103,55 @@ const link =
   "text-[#3459A2] underline underline-offset-4 hover:text-[#20376F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7A944]"
 
 export default function PublikacjePage() {
+  const [lead, ...articles] = publikacje
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#111E41]">
+    <div className="min-h-screen bg-white text-[#111E41]">
       <Script id="publikacje-structured-data" type="application/ld+json">
         {JSON.stringify(structuredData)}
       </Script>
       <Navbar />
       <main>
-        <section className="border-b-4 border-[#E7A944] bg-[#20376F] text-white">
-          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-            <h1 className="text-3xl font-bold leading-tight sm:text-5xl">Nasze publikacje</h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#EEF2F9]">
-              Artykuły radcy prawnego Krystiana Karpiuka o spółkach, KRS i reformie PKD 2025.
-            </p>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-          <h2 className="text-2xl font-bold sm:text-3xl">W mediach branżowych</h2>
-          <ul className="mt-6 grid gap-5 md:grid-cols-2">
-            {publikacje.map((p, i) => (
-              <li key={p.href} className={`rounded-lg border border-[#DCE6F6] border-t-4 border-t-[#3459A2] bg-white p-5 shadow-md sm:p-6 ${i === 0 ? "md:col-span-2" : ""}`}>
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[#20376F]">
-                  <strong className="rounded bg-[#111E41] px-2.5 py-1 text-white">{p.wydawca}</strong>
-                  <time dateTime={p.data}>{p.dataOpis}</time>
-                </p>
-                <h3 className="mt-3 text-lg font-bold leading-snug sm:text-xl">
-                  <a href={p.href} target="_blank" rel="noopener" className={link}>{p.tytul}</a>
-                </h3>
-                <p className="mt-2 leading-relaxed">{p.opis}</p>
-                {p.dostep && <p className="mt-2 text-sm font-semibold text-[#20376F]">{p.dostep}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="bg-[#DCE6F6]">
-          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-            <h2 className="text-2xl font-bold sm:text-3xl">Analizy i poradniki ZmianaKRS</h2>
-            <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed marker:text-[#3459A2]">
-              {materialy.map((m) => (
-                <li key={m.href}><Link href={m.href} className={link}>{m.label}</Link></li>
+        <div className="mx-auto max-w-[1440px] px-5 py-9 sm:px-10 lg:px-14">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">Nasze publikacje</h1>
+          <p className="mt-3 text-lg text-slate-600">Artykuły radcy prawnego Krystiana Karpiuka o spółkach, KRS i reformie PKD 2025.</p>
+          <article className="mt-7 grid overflow-hidden bg-[#101a30] text-white md:grid-cols-2">
+            <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+              <p className="text-amber-300">{lead.wydawca} · <time dateTime={lead.data}>{lead.dataOpis}</time></p>
+              <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight lg:text-5xl">{lead.tytul}</h2>
+              <p className="mt-4 leading-relaxed text-slate-200">{lead.opis}</p>
+              <a className="mt-6 self-start font-semibold underline underline-offset-8 hover:text-amber-300" href={lead.href} target="_blank" rel="noopener">Czytaj w {lead.wydawca}</a>
+            </div>
+            <div className="relative min-h-[185px] md:min-h-[340px]">
+              <Image src={lead.image} fill priority sizes="(min-width: 768px) 50vw, 100vw" alt="" className="object-cover" />
+            </div>
+          </article>
+          <section className="pb-6 pt-10">
+            <h2 className="text-3xl font-bold tracking-tight">W mediach branżowych</h2>
+            <div className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-2">
+              {articles.map((p) => (
+                <article key={p.href} className="grid items-start gap-4 border-b border-slate-200 pb-6 sm:grid-cols-[34%_1fr]">
+                  <Image src={p.image} width={460} height={340} sizes="(min-width: 1024px) 16vw, (min-width: 640px) 34vw, 100vw" className="aspect-[16/9] w-full object-cover sm:aspect-[4/3]" alt="" />
+                  <div>
+                    <p className="text-sm font-semibold text-amber-800">{p.wydawca} · <time dateTime={p.data}>{p.dataOpis}</time></p>
+                    <h3 className="mt-2 text-xl font-bold leading-tight tracking-tight sm:text-2xl"><a className="hover:underline" href={p.href} target="_blank" rel="noopener">{p.tytul}</a></h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{p.opis}</p>
+                    {p.dostep && <p className="mt-2 text-sm font-medium">{p.dostep}</p>}
+                  </div>
+                </article>
               ))}
-              <li><Link href="/uslugi/zmiana-kodow-pkd#wyszukiwarka" className={link}>Sprawdź swój kod PKD w wyszukiwarce</Link></li>
-            </ul>
+            </div>
+          </section>
+        </div>
+        <section className="bg-[#f3f5f8]">
+          <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-10 lg:px-14">
+            <h2 className="text-3xl font-bold tracking-tight">Analizy i poradniki ZmianaKRS</h2>
+            <div className="mt-6 grid items-center gap-8 md:grid-cols-[1fr_2fr]">
+              <div><strong className="block text-6xl font-bold tracking-tight">240</strong>sprawdzonych wpisów KRS</div>
+              <div className="grid gap-3">
+                {materialy.map((m) => <Link key={m.href} href={m.href} className={link}>{m.label}</Link>)}
+                <Link href="/uslugi/zmiana-kodow-pkd#wyszukiwarka" className={link}>Sprawdź swój kod PKD w wyszukiwarce</Link>
+              </div>
+            </div>
           </div>
         </section>
 
