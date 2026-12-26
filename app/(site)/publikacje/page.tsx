@@ -65,6 +65,15 @@ const materialy = [
   { href: "/artykul/jak-sprawdzic-kody-pkd-spolki-w-krs", label: "Jak sprawdzić kody PKD swojej spółki" },
 ]
 
+const uslugi = [
+  { href: "/uslugi/zmiana-zarzadu-spolki-zoo", label: "Zmiana zarządu" },
+  { href: "/uslugi/zmiana-wspolnika-spolki-zoo", label: "Zmiana wspólników" },
+  { href: "/uslugi/zmiana-adresu-spolki-zoo", label: "Zmiana adresu lub siedziby" },
+  { href: "/uslugi/zmiana-umowy-spolki-zoo", label: "Zmiana umowy spółki" },
+  { href: "/uslugi/prokurent-krs", label: "Wpis prokurenta" },
+  { href: "/uslugi/zmiana-kodow-pkd", label: "Zmiana kodów PKD" },
+]
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -94,41 +103,67 @@ export default function PublikacjePage() {
         {JSON.stringify(structuredData)}
       </Script>
       <Navbar />
-      <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-        <h1 className="text-3xl font-bold leading-tight sm:text-5xl">Nasze publikacje</h1>
-        <p className="mt-4 text-lg leading-relaxed">
-          Artykuły radcy prawnego Krystiana Karpiuka o spółkach, KRS i reformie PKD 2025.
-        </p>
+      <main>
+        <section className="border-b-4 border-[#E7A944] bg-[#20376F] text-white">
+          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+            <h1 className="text-3xl font-bold leading-tight sm:text-5xl">Nasze publikacje</h1>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#EEF2F9]">
+              Artykuły radcy prawnego Krystiana Karpiuka o spółkach, KRS i reformie PKD 2025.
+            </p>
+          </div>
+        </section>
 
-        <h2 className="mt-10 text-2xl font-bold">W mediach branżowych</h2>
-        <ul className="mt-4 space-y-4">
-          {publikacje.map((p) => (
-            <li key={p.href} className="rounded-lg border border-[#DCE6F6] bg-white p-5 sm:p-6">
-              <p className="text-sm text-[#20376F]">
-                <strong>{p.wydawca}</strong> · <time dateTime={p.data}>{p.dataOpis}</time>
-              </p>
-              <h3 className="mt-1 text-lg font-bold leading-snug">
-                <a href={p.href} target="_blank" rel="noopener" className={link}>{p.tytul}</a>
-              </h3>
-              <p className="mt-2 leading-relaxed">{p.opis}</p>
-              {p.dostep && <p className="mt-2 text-sm font-semibold text-[#20376F]">{p.dostep}</p>}
-            </li>
-          ))}
-        </ul>
+        <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+          <h2 className="text-2xl font-bold sm:text-3xl">W mediach branżowych</h2>
+          <ul className="mt-6 grid gap-5 md:grid-cols-2">
+            {publikacje.map((p, i) => (
+              <li key={p.href} className={`rounded-lg border border-[#DCE6F6] border-t-4 border-t-[#3459A2] bg-white p-5 shadow-md sm:p-6 ${i === 0 ? "md:col-span-2" : ""}`}>
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[#20376F]">
+                  <strong className="rounded bg-[#111E41] px-2.5 py-1 text-white">{p.wydawca}</strong>
+                  <time dateTime={p.data}>{p.dataOpis}</time>
+                </p>
+                <h3 className="mt-3 text-lg font-bold leading-snug sm:text-xl">
+                  <a href={p.href} target="_blank" rel="noopener" className={link}>{p.tytul}</a>
+                </h3>
+                <p className="mt-2 leading-relaxed">{p.opis}</p>
+                {p.dostep && <p className="mt-2 text-sm font-semibold text-[#20376F]">{p.dostep}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        <h2 className="mt-10 text-2xl font-bold">Analizy i poradniki ZmianaKRS</h2>
-        <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed">
-          {materialy.map((m) => (
-            <li key={m.href}><Link href={m.href} className={link}>{m.label}</Link></li>
-          ))}
-        </ul>
+        <section className="bg-[#DCE6F6]">
+          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+            <h2 className="text-2xl font-bold sm:text-3xl">Analizy i poradniki ZmianaKRS</h2>
+            <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed marker:text-[#3459A2]">
+              {materialy.map((m) => (
+                <li key={m.href}><Link href={m.href} className={link}>{m.label}</Link></li>
+              ))}
+              <li><Link href="/uslugi/zmiana-kodow-pkd#wyszukiwarka" className={link}>Sprawdź swój kod PKD w wyszukiwarce</Link></li>
+            </ul>
+          </div>
+        </section>
 
-        <Link
-          href="/uslugi/zmiana-kodow-pkd#wyszukiwarka"
-          className="mt-8 inline-flex min-h-11 items-center rounded-md bg-[#E7A944] px-5 py-3 font-bold text-[#111E41] transition hover:brightness-95"
-        >
-          Sprawdź swój kod PKD
-        </Link>
+        <section className="bg-[#111E41] text-white">
+          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
+            <h2 className="text-2xl font-bold sm:text-3xl">Zleć zmianę w KRS</h2>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-[#EEF2F9]">
+              Przygotujemy dokumenty i złożymy wniosek do KRS w imieniu spółki.
+            </p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {uslugi.map((u) => (
+                <li key={u.href}>
+                  <Link href={u.href} className="flex min-h-[52px] items-center justify-between rounded-md border border-[#3459A2] bg-[#20376F] px-4 py-3 font-semibold text-white transition hover:border-[#E7A944]">
+                    {u.label}<span aria-hidden="true" className="ml-3 text-[#E7A944]">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/kontakt" className="mt-8 inline-flex min-h-[52px] items-center rounded-md bg-[#E7A944] px-7 py-3 text-lg font-bold text-[#111E41] transition hover:brightness-95">
+              Opisz sprawę
+            </Link>
+          </div>
+        </section>
       </main>
       <Footer className="mt-0" />
     </div>

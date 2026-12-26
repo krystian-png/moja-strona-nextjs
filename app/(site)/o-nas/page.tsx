@@ -143,7 +143,7 @@ Skontaktuj się z nami, aby dowiedzieć się więcej o naszych usługach KRS dla
               <section aria-labelledby="nasze-publikacje" className="mx-auto mb-16 max-w-4xl rounded-xl border border-[#E7A944] bg-[#111E41] px-6 py-8 text-center shadow-xl sm:px-10">
                 <h2 id="nasze-publikacje" className="text-2xl font-bold text-white sm:text-3xl">Nasze publikacje</h2>
                 <p className="mt-3 text-lg leading-relaxed text-white">
-                  Artykuły Krystiana Karpiuka w mediach branżowych: Buduj E-Commerce, Transport Manager, ITwiz, Wiadomości Handlowe i Inżynier Budownictwa.
+                  Artykuły radcy prawnego Krystiana Karpiuka w mediach branżowych: Buduj E-Commerce, Transport Manager, ITwiz, Wiadomości Handlowe i Inżynier Budownictwa.
                 </p>
                 <Link href="/publikacje" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-md bg-[#E7A944] px-5 py-3 font-bold text-[#111E41] transition hover:brightness-95">
                   Zobacz publikacje →
