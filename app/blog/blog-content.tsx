@@ -103,17 +103,20 @@ export default function BlogContent({ articles, isLoading = false }: BlogContent
             </Link>{" "}
             w sprawie konkretnego wniosku o zmianę w KRS.
           </p>
-          <p className="mt-6 text-lg leading-relaxed text-gray-200">
-            Artykuły Krystiana Karpiuka w mediach branżowych zebraliśmy na stronie{" "}
-            <Link href="/publikacje" className="underline text-amber-400 transition-colors hover:text-amber-300">
-              Nasze publikacje
-            </Link>
-            .
-          </p>
         </div>
       </section>
 
       <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+        <section aria-labelledby="nasze-publikacje" className="mx-auto mb-16 max-w-4xl rounded-xl border border-[#E7A944] bg-[#111E41] px-6 py-8 text-center shadow-xl sm:px-10">
+                <h2 id="nasze-publikacje" className="text-2xl font-bold text-white sm:text-3xl">Nasze publikacje</h2>
+                <p className="mt-3 text-lg leading-relaxed text-white">
+                  Artykuły Krystiana Karpiuka w mediach branżowych: Buduj E-Commerce, Transport Manager, ITwiz, Wiadomości Handlowe i Inżynier Budownictwa.
+                </p>
+                <Link href="/publikacje" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-md bg-[#E7A944] px-5 py-3 font-bold text-[#111E41] transition hover:brightness-95">
+                  Zobacz publikacje →
+                </Link>
+              </section>
+
         {isLoading ? (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, index) => (
