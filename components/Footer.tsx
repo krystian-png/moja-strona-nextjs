@@ -146,6 +146,14 @@ export default function Footer({
                     </li>
                     <li>
                       <Link
+                        href="/publikacje"
+                        className="transition-colors hover:text-white"
+                      >
+                        Nasze publikacje
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
                         href="/ksiegowi"
                         className="transition-colors hover:text-white"
                       >

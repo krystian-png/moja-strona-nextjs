@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/kontakt": "app/(site)/kontakt/page.tsx",
     "/ksiegowi": "app/(site)/ksiegowi/page.tsx",
     "/o-nas": "app/(site)/o-nas/page.tsx",
+    "/publikacje": "app/(site)/publikacje/page.tsx",
     "/cennik": "app/(site)/cennik/page.tsx",
     "/uslugi": "app/(site)/uslugi/page.tsx",
     "/uslugi/zmiana-zarzadu-spolki-zoo": "app/(site)/uslugi/zmiana-zarzadu-spolki-zoo/page.tsx",

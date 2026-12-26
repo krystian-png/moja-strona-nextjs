@@ -103,6 +103,13 @@ export default function BlogContent({ articles, isLoading = false }: BlogContent
             </Link>{" "}
             w sprawie konkretnego wniosku o zmianę w KRS.
           </p>
+          <p className="mt-6 text-lg leading-relaxed text-gray-200">
+            Artykuły Krystiana Karpiuka w mediach branżowych zebraliśmy na stronie{" "}
+            <Link href="/publikacje" className="underline text-amber-400 transition-colors hover:text-amber-300">
+              Nasze publikacje
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

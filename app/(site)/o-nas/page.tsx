@@ -220,6 +220,13 @@ Skontaktuj się z nami, aby dowiedzieć się więcej o naszych usługach KRS dla
                     .
                   </p>
                   <p className="text-base sm:text-lg leading-relaxed text-justify">
+                    Artykuły Krystiana Karpiuka w mediach branżowych zebraliśmy na stronie{" "}
+                    <Link href="/publikacje" className="text-amber-400 hover:text-amber-300 underline">
+                      Nasze publikacje
+                    </Link>
+                    .
+                  </p>
+                  <p className="text-base sm:text-lg leading-relaxed text-justify">
                     <Link
                       href="/kontakt"
                       className="font-bold text-amber-400 hover:text-amber-300 underline cursor-pointer transition-colors duration-200"
