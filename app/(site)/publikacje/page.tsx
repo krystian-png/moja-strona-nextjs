@@ -94,7 +94,7 @@ const structuredData = {
 }
 
 const link =
-  "text-[#3459A2] underline underline-offset-4 hover:text-[#20376F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7A944]"
+  "text-[#20376F] decoration-slate-400 underline-offset-4 hover:underline hover:text-[#20376F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7A944]"
 
 export default function PublikacjePage() {
   return (
@@ -104,37 +104,40 @@ export default function PublikacjePage() {
       </Script>
       <Navbar />
       <main>
-        <section className="border-b-4 border-[#E7A944] bg-[#20376F] text-white">
-          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-            <h1 className="text-3xl font-bold leading-tight sm:text-5xl">Nasze publikacje</h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#EEF2F9]">
-              Artykuły radcy prawnego Krystiana Karpiuka o spółkach, KRS i reformie PKD 2025.
-            </p>
-          </div>
-        </section>
+        <header className="mx-auto max-w-6xl px-5 pb-10 pt-12 sm:px-8 sm:pb-14 sm:pt-20">
+          <h1 className="font-serif text-5xl font-normal leading-none tracking-tight sm:text-7xl">Nasze publikacje</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
+            Artykuły radcy prawnego Krystiana Karpiuka o spółkach, KRS i reformie PKD 2025.
+          </p>
+        </header>
 
-        <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-          <h2 className="text-2xl font-bold sm:text-3xl">W mediach branżowych</h2>
-          <ul className="mt-6 grid gap-5 md:grid-cols-2">
-            {publikacje.map((p, i) => (
-              <li key={p.href} className={`rounded-lg border border-[#DCE6F6] border-t-4 border-t-[#3459A2] bg-white p-5 shadow-md sm:p-6 ${i === 0 ? "md:col-span-2" : ""}`}>
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[#20376F]">
-                  <strong className="rounded bg-[#111E41] px-2.5 py-1 text-white">{p.wydawca}</strong>
-                  <time dateTime={p.data}>{p.dataOpis}</time>
+        <section className="mx-auto max-w-6xl px-5 pb-12 sm:px-8 sm:pb-20">
+          <h2 className="border-t border-slate-400 pt-4 text-sm font-semibold uppercase tracking-widest">W mediach branżowych</h2>
+          <ul className="divide-y divide-slate-300">
+            {publikacje.map((p, index) => (
+              <li key={p.href} className={index === 0 ? "py-8 sm:py-12" : "py-6 sm:grid sm:grid-cols-[12rem_1fr] sm:gap-8 sm:py-8"}>
+                <p className={index === 0 ? "flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm" : "flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm sm:flex-col"}>
+                  <strong className="font-semibold">{p.wydawca}</strong>
+                  <time className="text-slate-600" dateTime={p.data}>{p.dataOpis}</time>
                 </p>
-                <h3 className="mt-3 text-lg font-bold leading-snug sm:text-xl">
-                  <a href={p.href} target="_blank" rel="noopener" className={link}>{p.tytul}</a>
-                </h3>
-                <p className="mt-2 leading-relaxed">{p.opis}</p>
-                {p.dostep && <p className="mt-2 text-sm font-semibold text-[#20376F]">{p.dostep}</p>}
+                <div className={index === 0 ? "mt-3" : "mt-3 sm:mt-0"}>
+                  <h3 className={index === 0 ? "font-serif text-4xl leading-tight tracking-tight sm:text-5xl" : "font-serif text-2xl leading-tight sm:text-3xl"}>
+                    <a href={p.href} target="_blank" rel="noopener" className="group flex items-baseline justify-between gap-5 rounded-sm hover:text-[#3459A2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                      <span className="max-w-3xl">{p.tytul}</span>
+                      <span aria-hidden="true" className="shrink-0 font-sans text-xl text-slate-500 group-hover:text-[#3459A2]">↗</span>
+                    </a>
+                  </h3>
+                  <p className="mt-3 max-w-2xl leading-relaxed text-slate-600">{p.opis}</p>
+                  {p.dostep && <p className="mt-2 text-sm italic text-slate-600">{p.dostep}</p>}
+                </div>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="bg-[#DCE6F6]">
-          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-            <h2 className="text-2xl font-bold sm:text-3xl">Analizy i poradniki ZmianaKRS</h2>
+        <section className="bg-[#EEECE7]">
+          <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+            <h2 className="font-serif text-3xl font-normal tracking-tight sm:text-4xl">Analizy i poradniki ZmianaKRS</h2>
             <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed marker:text-[#3459A2]">
               {materialy.map((m) => (
                 <li key={m.href}><Link href={m.href} className={link}>{m.label}</Link></li>
@@ -145,15 +148,15 @@ export default function PublikacjePage() {
         </section>
 
         <section className="bg-[#111E41] text-white">
-          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
-            <h2 className="text-2xl font-bold sm:text-3xl">Zleć zmianę w KRS</h2>
+          <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-14">
+            <h2 className="font-serif text-3xl font-normal tracking-tight sm:text-4xl">Zleć zmianę w KRS</h2>
             <p className="mt-3 max-w-2xl text-lg leading-relaxed text-[#EEF2F9]">
               Przygotujemy dokumenty i złożymy wniosek do KRS w imieniu spółki.
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {uslugi.map((u) => (
                 <li key={u.href}>
-                  <Link href={u.href} className="flex min-h-[52px] items-center justify-between rounded-md border border-[#3459A2] bg-[#20376F] px-4 py-3 font-semibold text-white transition hover:border-[#E7A944]">
+                  <Link href={u.href} className="flex min-h-[52px] items-center justify-between border-b border-white/25 py-3 font-semibold text-white transition hover:border-[#E7A944]">
                     {u.label}<span aria-hidden="true" className="ml-3 text-[#E7A944]">→</span>
                   </Link>
                 </li>
