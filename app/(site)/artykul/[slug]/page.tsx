@@ -118,7 +118,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
   const isGuide = isResignation || hasGuideLead
   const guideLead = hasGuideLead ? post.body.raw.trim().split(/\n\s*\n/)[0] : undefined
   const contentId = isProkuraGuide ? "prokura-guide-content" : isAddressGuide ? "address-guide-content" : isBoardGuide ? "board-guide-content" : "resignation-content"
-  const isReport = post.slug === "pkd-2025-raport-wdrozenia-reformy"
+  const isReport = ["pkd-2025-raport-wdrozenia-reformy", "pkd-2025-raport-listopad-2026"].includes(post.slug)
 
   const structuredData = {
     "@context": "https://schema.org",
