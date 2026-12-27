@@ -4,6 +4,7 @@ import Script from "next/script"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import BlogContent, { type Article } from "./blog-content"
+import styles from "./blog.module.css"
 import { allPosts } from "contentlayer/generated"
 import { brandName, organizationSchema, siteUrl } from "@/lib/seo"
 
@@ -124,7 +125,7 @@ export default function BlogPage() {
   const articles = mapPostsToArticles()
 
   return (
-    <div className="relative min-h-screen text-white">
+    <div className={styles.page}>
       <Script id="blog-structured-data" type="application/ld+json">
         {JSON.stringify(structuredData)}
       </Script>
@@ -133,7 +134,7 @@ export default function BlogPage() {
       <main>
         <BlogContent articles={articles} />
       </main>
-      <Footer />
+      <Footer className={styles.footer} />
     </div>
   )
 }
