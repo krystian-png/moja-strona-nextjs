@@ -7,8 +7,8 @@ import Features from "@/components/Features"
 import Trust from "@/components/Trust"
 import FAQ from "@/components/FAQ"
 import Footer from "@/components/Footer"
-import LandingServices from "@/components/services/LandingServices"
-import heroBackgroundImage from "@/public/images/zmiana-wpisu-w-krs-tlo-strony-glownej-profesjonalna-poczekalnia-prawnicza.webp"
+import HomeServices from "@/components/HomeServices"
+import styles from "@/components/home.module.css"
 import { brandName, siteUrl } from "@/lib/seo"
 
 const pagePath = "/"
@@ -165,30 +165,19 @@ const faqSchema = {
 
 export default function HomePage() {
   return (
-    <div className="relative pb-20">
+    <div className={styles.page}>
       <Script id="faq-structured-data" type="application/ld+json">
         {JSON.stringify(faqSchema)}
       </Script>
-      <div
-        className="fixed inset-0 -z-20"
-        style={{
-          backgroundImage: `url(${heroBackgroundImage.src})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-        aria-hidden
-      />
-      <div className="fixed inset-0 -z-10 bg-slate-900/60" aria-hidden />
-
       <Navbar />
-      <main className="py-32">
+      <main>
         <Hero />
-        <LandingServices />
+        <HomeServices />
         <Features />
         <Trust />
         <FAQ />
       </main>
-      <Footer />
+      <Footer className={styles.footer} />
     </div>
   )
 }
