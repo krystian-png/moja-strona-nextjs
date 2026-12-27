@@ -1,4 +1,4 @@
-import { AlertTriangle, Check } from "lucide-react"
+import { AlertTriangle, Check, Download } from "lucide-react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Script from "next/script"
@@ -10,6 +10,8 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import resignationStyles from "./resignation.module.css"
 import reportStyles from "./report.module.css"
+import leakStyles from "./leak.module.css"
+import PobierzPoradnik, { poradnikPdf } from "./_components/PobierzPoradnik"
 import ResignationToc from "./_components/ResignationToc"
 import ResignationHelpCard from "./_components/ResignationHelpCard"
 import InlineContactForm from "@/app/(site)/uslugi/_components/InlineContactForm"
@@ -82,6 +84,7 @@ function MDXContent({ code, resignation = false, lead }: { code: string; resigna
     AlertTriangle,
     Check,
     ResignationToc,
+    PobierzPoradnik,
     ...(lead ? {
       // The guide's opening paragraph is rendered once in the shared hero.
       p: (props: React.HTMLAttributes<HTMLParagraphElement>) =>
@@ -114,10 +117,11 @@ export default function ArticlePage({ params }: ArticlePageProps) {
   const isBoardGuide = post.slug === "zmiana-zarzadu-spolka-zoo-krok-po-kroku-najwazniejsze-formalnosci"
   const isAddressGuide = post.slug === "zmiana-adresu-i-siedziby-spolki-w-krs"
   const isProkuraGuide = post.slug === "prokurent-krs-ustanowienie-prokury-wpis"
-  const hasGuideLead = isBoardGuide || isAddressGuide || isProkuraGuide
+  const isLeakGuide = post.slug === "wyciek-danych-klientow-co-zrobic"
+  const hasGuideLead = isBoardGuide || isAddressGuide || isProkuraGuide || isLeakGuide
   const isGuide = isResignation || hasGuideLead
   const guideLead = hasGuideLead ? post.body.raw.trim().split(/\n\s*\n/)[0] : undefined
-  const contentId = isProkuraGuide ? "prokura-guide-content" : isAddressGuide ? "address-guide-content" : isBoardGuide ? "board-guide-content" : "resignation-content"
+  const contentId = isLeakGuide ? "leak-guide-content" : isProkuraGuide ? "prokura-guide-content" : isAddressGuide ? "address-guide-content" : isBoardGuide ? "board-guide-content" : "resignation-content"
   const isReport = ["pkd-2025-raport-wdrozenia-reformy", "pkd-2025-raport-listopad-2026"].includes(post.slug)
 
   const structuredData = {
@@ -149,14 +153,15 @@ export default function ArticlePage({ params }: ArticlePageProps) {
 
   if (isGuide) {
     return (
-      <div className={`${resignationStyles.page} ${hasGuideLead ? resignationStyles.boardGuide : ""} ${isAddressGuide || isProkuraGuide ? resignationStyles.addressGuide : ""}`} data-resignation-page>
+      <div className={`${resignationStyles.page} ${hasGuideLead ? resignationStyles.boardGuide : ""} ${isAddressGuide || isProkuraGuide || isLeakGuide ? resignationStyles.addressGuide : ""} ${isLeakGuide ? leakStyles.leak : ""}`} data-resignation-page>
         <Script id="article-structured-data" type="application/ld+json">{JSON.stringify(structuredData)}</Script>
         <Navbar {...(isAddressGuide || isProkuraGuide ? { contactAction: { href: "#formularz-kontaktowy", label: "Opisz sprawę" } } : {})} />
         <main className={resignationStyles.main}>
           <article>
             <header className={resignationStyles.hero}>
-              <div className={resignationStyles.heroInner}>
-                <span className={resignationStyles.eyebrow}>Spółki i zmiany w KRS</span>
+              <div className={`${resignationStyles.heroInner} ${isLeakGuide ? leakStyles.heroGrid : ""}`}>
+                <div>
+                <span className={resignationStyles.eyebrow}>{isLeakGuide ? "Bezpieczeństwo danych w firmie" : "Spółki i zmiany w KRS"}</span>
                 <h1>{post.title}</h1>
                 {hasGuideLead ? <p>{guideLead}</p> : <p>Członek zarządu spółki z ograniczoną odpowiedzialnością może w każdym czasie zrezygnować z pełnionej funkcji. Rezygnacja nie wymaga zgody ani zatwierdzenia przez wspólników. Jej skuteczność zależy jednak od tego, komu i w jakim trybie ją złożono.</p>}
                 <div className={resignationStyles.meta}>
@@ -164,6 +169,18 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                   <time dateTime={post.date}>Opublikowano {formatDate(post.date)}</time>
                   {post.updated && <time dateTime={post.updated}>Zaktualizowano {formatDate(post.updated)}</time>}
                 </div>
+                {isLeakGuide && (
+                  <div className={leakStyles.heroActions}>
+                    <a className={leakStyles.button} href={poradnikPdf} download><Download aria-hidden="true" size={20} />Pobierz poradnik PDF</a>
+                    <small>Bezpłatnie, bez podawania adresu e-mail</small>
+                  </div>
+                )}
+                </div>
+                {isLeakGuide && (
+                  <div className={leakStyles.heroCover}>
+                    <img src="/poradniki/zanim-wyciekna-dane-okladka.jpg" alt="Okładka poradnika „Zanim wyciekną dane Twoich klientów”" width={640} height={905} />
+                  </div>
+                )}
               </div>
             </header>
             <div className={resignationStyles.layout}>
@@ -173,13 +190,22 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                 {!hasGuideLead && <ResignationToc mobile contentId={contentId} />}
                 <MDXContent code={post.body.code} resignation lead={guideLead} />
               </div>
-              <ResignationHelpCard contentId={contentId} {...(hasGuideLead ? {
+              {isLeakGuide ? (
+                <aside className={resignationStyles.helpSidebar} aria-label="Poradnik do pobrania">
+                  <div className={resignationStyles.helpCard}>
+                    <img className={leakStyles.sideCover} src="/poradniki/zanim-wyciekna-dane-okladka.jpg" alt="" width={640} height={905} />
+                    <h2>Poradnik do pobrania</h2>
+                    <p>Bezpłatny PDF z listą kontrolną i przykładem wiadomości do klienta.</p>
+                    <a href={poradnikPdf} download>Pobierz PDF</a>
+                  </div>
+                </aside>
+              ) : <ResignationHelpCard contentId={contentId} {...(hasGuideLead ? {
                 heading: "Wolisz zlecić zgłoszenie?",
                 text: "Przygotujemy dokumenty i złożymy wniosek do KRS w imieniu spółki.",
                 buttonLabel: "Opisz sprawę",
                 ariaLabel: isProkuraGuide ? "Pomoc przy zgłoszeniu prokury" : isAddressGuide ? "Pomoc przy zgłoszeniu zmiany adresu lub siedziby" : "Pomoc przy zgłoszeniu zmiany zarządu",
                 ...(isAddressGuide || isProkuraGuide ? { href: "#formularz-kontaktowy" } : {}),
-              } : {})} />
+              } : {})} />}
             </div>
           </article>
         </main>
