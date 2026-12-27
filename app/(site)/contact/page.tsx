@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar"
 import { brandName, organizationSchema, siteUrl } from "@/lib/seo"
 
 import ContactPageContent from "./contact-content"
+import styles from "./contact.module.css"
 
 const pagePath = "/kontakt"
 const pageUrl = `${siteUrl}${pagePath}`
@@ -64,21 +65,14 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="relative min-h-screen text-white">
+    <div className={styles.page}>
       <Script id="contact-structured-data" type="application/ld+json">
         {JSON.stringify(structuredData)}
       </Script>
 
-      <div
-        className="fixed inset-0 -z-10"
-        style={{
-          background: "linear-gradient(145deg, #101B2D 0%, #142238 55%, #101B2D 100%)",
-        }}
-      />
-
       <Navbar />
       <ContactPageContent />
-      <Footer />
+      <Footer className={styles.footer} />
     </div>
   )
 }

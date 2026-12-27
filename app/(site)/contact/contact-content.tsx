@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 
 import InlineContactForm from "../uslugi/_components/InlineContactForm"
+import styles from "./contact.module.css"
 
 const contactDetails = [
   {
@@ -31,76 +32,69 @@ const contactDetails = [
 
 export default function ContactPageContent() {
   return (
-    <main className="relative px-4 pb-14 pt-28 text-white sm:px-6 sm:pt-32 lg:px-8">
-      <div className="mx-auto max-w-6xl">
-        <header className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-          <h1 className="text-3xl font-bold leading-tight sm:text-4xl">
+    <main>
+      <header className={styles.hero}>
+        <div className={styles.container}>
+          <h1>
             Skontaktuj się z nami
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
+          <p className={styles.lead}>
             Potrzebujesz pomocy w sprawach KRS? Opisz swoją sprawę — odpowiemy
             i przedstawimy możliwe rozwiązania.
           </p>
-        </header>
+        </div>
+      </header>
 
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-12">
-          <section aria-labelledby="contact-form-heading" className="min-w-0">
-            <h2 id="contact-form-heading" className="mb-4 text-xl font-semibold sm:text-2xl">
+      <div className={styles.section}>
+        <div className={`${styles.container} ${styles.grid}`}>
+          <section aria-labelledby="contact-form-heading" className={styles.formCard}>
+            <h2 id="contact-form-heading">
               Wyślij zapytanie
             </h2>
-            <InlineContactForm className="max-w-none p-5 sm:p-7" />
+            <InlineContactForm className="max-w-none" />
           </section>
 
-          <aside className="min-w-0 pt-1 lg:pt-12" aria-labelledby="contact-details-heading">
-            <h2 id="contact-details-heading" className="text-xl font-semibold sm:text-2xl">
+          <aside aria-labelledby="contact-details-heading">
+            <h2 id="contact-details-heading">
               Porozmawiajmy o Twojej sprawie
             </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-200 sm:text-base">
+            <p>
               Pomagamy przedsiębiorcom i biurom rachunkowym w zmianach wpisów
               KRS, przygotowaniu dokumentów spółek i obowiązkach rejestrowych.
             </p>
 
-            <div className="mt-8 space-y-7">
+            <div className={styles.details}>
               {contactDetails.map(({ icon: Icon, title, value, href, helper }) => (
-                <div key={title} className="flex items-start gap-4">
-                  <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-semibold text-white">{title}</h3>
-                    {href ? (
-                      <a
-                        href={href}
-                        className="mt-1 inline-block break-words text-sm text-slate-200 transition-colors hover:text-amber-300 sm:text-base"
-                      >
-                        {value}
-                      </a>
-                    ) : (
-                      <p className="mt-1 text-sm text-slate-200 sm:text-base">{value}</p>
-                    )}
-                    {helper ? (
-                      <p className="mt-2 text-xs leading-relaxed text-slate-300">{helper}</p>
-                    ) : null}
+                <div key={title} className={styles.detail}>
+                  <span className={styles.icon}><Icon size={22} aria-hidden="true" /></span>
+                  <div>
+                    <h3>{title}</h3>
+                    {href ? <a href={href}>{value}</a> : <p>{value}</p>}
+                    {helper ? <p className={styles.helper}>{helper}</p> : null}
                   </div>
                 </div>
               ))}
             </div>
           </aside>
         </div>
+      </div>
 
-        <section aria-label="Zakres pomocy" className="mt-12 border-t border-white/15 pt-6">
-          <p className="max-w-5xl text-sm leading-relaxed text-slate-300">
+      <section aria-label="Zakres pomocy" className={styles.tinted}>
+        <div className={styles.container}>
+          <p>
             Wspieramy spółki m.in. przy zmianie zarządu, adresu, umowy spółki,
             aktualizacji danych w KRS i przygotowaniu wniosków rejestrowych.
             Poznaj nasze{" "}
-            <Link href="/uslugi" className="text-amber-400 underline underline-offset-4 hover:text-amber-300">
+            <Link href="/uslugi">
               usługi zmian wpisu w KRS
             </Link>{" "}
             lub sprawdź{" "}
-            <Link href="/cennik" className="text-amber-400 underline underline-offset-4 hover:text-amber-300">
+            <Link href="/cennik">
               cennik obsługi KRS
             </Link>.
           </p>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   )
 }
