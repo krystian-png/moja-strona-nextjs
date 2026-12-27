@@ -1,19 +1,19 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import Script from "next/script"
+import type { ReactNode } from "react"
 
 import Footer from "@/components/Footer"
 import Navbar from "@/components/Navbar"
 import LandingServices from "@/components/services/LandingServices"
-import servicesBackground from "@/public/images/profesjonalne-biuro-obslugi-krs-eksperci-zmiany-wpisu-rejestr-sadowy-doswiadczenie.webp"
-import ServicesList from "./ServicesList"
 import InlineContactForm from "./_components/InlineContactForm"
+import styles from "./uslugi.module.css"
 import { brandName, organizationSchema, siteUrl } from "@/lib/seo"
 import type { LucideIcon } from "lucide-react"
 import {
   ArrowRight,
   Building,
-  CheckCircle,
+  Check,
   Clock,
   FileSearch,
   FileText,
@@ -190,483 +190,179 @@ export const metadata: Metadata = {
 }
 
 
+function OfferHead({ icon: Icon, title, price }: { icon: LucideIcon; title: string; price: string }) {
+  return (
+    <div className={styles.offerHead}>
+      <span className={styles.icon}><Icon size={22} aria-hidden="true" /></span>
+      <div>
+        <h3>{title}</h3>
+        <div className={styles.price}>{price}</div>
+      </div>
+    </div>
+  )
+}
+
+function OfferActions({ href, label }: { href: string; label: string }) {
+  return (
+    <div className={styles.actions}>
+      <Link href="#formularz" className={styles.primary}>Wyślij zapytanie</Link>
+      <Link href={href}>{label}</Link>
+    </div>
+  )
+}
+
+function Item({ children }: { children: ReactNode }) {
+  return <li><Check size={18} aria-hidden="true" /><span>{children}</span></li>
+}
+
 export default function ServicesPage() {
-  const UrgentServiceIcon = urgentService.icon
   const popularService = mainServices[0]
-  const PopularServiceIcon = popularService.icon
 
   return (
-    <div className="relative min-h-screen text-white">
+    <div className={styles.page}>
       <Script id="services-structured-data" type="application/ld+json">
         {JSON.stringify(structuredData)}
       </Script>
 
-      <div
-        className="fixed inset-0 -z-20"
-        style={{
-          backgroundImage: `url(${servicesBackground.src})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-        aria-hidden
-      />
-      <div className="fixed inset-0 -z-10 bg-slate-950/60" aria-hidden />
-
       <Navbar />
 
-      <main className="relative">
-        <section className="pt-32 pb-8 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Profesjonalne usługi zmian wpisu w KRS dla spółek
-            </h1>
-            <h2 className="text-2xl sm:text-3xl font-bold text-amber-400 mb-4">
-              Kompleksowa obsługa wniosków o zmianę wpisu w KRS dla spółek i biur rachunkowych
-            </h2>
-            <p className="text-xl text-gray-300 leading-relaxed mb-6">
-              Niezależnie od tego, czy potrzebujesz zmienić wpis w KRS czy założyć nową spółkę z ograniczoną odpowiedzialnością,
-              zapewniamy kompleksową obsługę prawną dopasowaną do Twoich potrzeb.
-            </p>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              Profesjonalne wsparcie w zakresie rejestracji spółek i zmian w Krajowym Rejestrze Sądowym.
-            </p>
+      <main>
+        <section className={styles.hero}>
+          <div className={`${styles.container} ${styles.heroGrid}`}>
+            <div>
+              <h1>Profesjonalne usługi zmian wpisu w KRS dla spółek</h1>
+              <h2 className={styles.subtitle}>Kompleksowa obsługa wniosków o zmianę wpisu w KRS dla spółek i biur rachunkowych</h2>
+            </div>
+            <div>
+              <p>Niezależnie od tego, czy potrzebujesz zmienić wpis w KRS czy założyć nową spółkę z ograniczoną odpowiedzialnością, zapewniamy kompleksową obsługę prawną dopasowaną do Twoich potrzeb.</p>
+              <p>Profesjonalne wsparcie w zakresie rejestracji spółek i zmian w Krajowym Rejestrze Sądowym.</p>
+            </div>
           </div>
         </section>
 
-        <div className="pt-8 sm:pt-10">
-          <LandingServices title="Najczęściej wybierane usługi" />
-        </div>
+        <LandingServices title="Najczęściej wybierane usługi" />
 
-        <section className="pt-12 pb-16 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto">
-            <div className="space-y-12">
-              <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm transition-all duration-300 hover:bg-white/15 sm:p-8">
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="rounded-lg bg-amber-600 p-2">
-                      <UrgentServiceIcon className="h-6 w-6 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-semibold text-white">{urgentService.title}</h3>
-                      <div className="mt-1 text-2xl font-bold text-amber-400">{urgentService.price}</div>
-                    </div>
-                  </div>
-                  <p className="text-justify text-base leading-relaxed text-gray-300">{urgentService.description}</p>
+        <section className={styles.section}>
+          <div className={`${styles.container} ${styles.offers}`}>
+            <div className={styles.offer}>
+              <OfferHead icon={urgentService.icon} title={urgentService.title} price={urgentService.price} />
+              <p>{urgentService.description}</p>
+              <OfferActions href="/uslugi/zmiana-kodow-pkd" label="Sprawdź szczegóły usługi →" />
+            </div>
+
+            <div className={`${styles.offer} ${styles.popular}`}>
+              {popularService.popular && <span className={styles.badge}>Najpopularniejsze</span>}
+              <OfferHead icon={popularService.icon} title={popularService.title} price={popularService.price} />
+              <p>{popularService.description}</p>
+              <div className={styles.lists}>
+                <div>
+                  <h4>Oferujemy pomoc w zakresie:</h4>
+                  <ul>
+                    <Item><Link href="/uslugi/zmiana-zarzadu-spolki-zoo">Zmiany zarządu (powołanie, odwołanie, rezygnacja)</Link></Item>
+                    <Item><Link href="/uslugi/zmiana-adresu-spolki-zoo">Zmiany adresu siedziby spółki</Link></Item>
+                    <Item><Link href="/uslugi/zmiana-kodow-pkd">Zmiany przedmiotu działalności (PKD)</Link></Item>
+                    <Item><Link href="/uslugi/zmiana-wspolnika-spolki-zoo">Zmiany wspólników (zbycie udziałów)</Link></Item>
+                    <Item><Link href="/uslugi/zmiana-umowy-spolki-zoo">Zmiany sposobu reprezentacji spółki</Link></Item>
+                    <Item><Link href="/uslugi/zmiana-wspolnika-spolki-zoo">Aktualizacji listy wspólników</Link></Item>
+                    <Item><Link href="/uslugi/prokurent-krs">Wpis, zmiana lub wykreślenie prokurenta</Link></Item>
+                  </ul>
                 </div>
-
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <Link
-                    href="#formularz"
-                    className="inline-flex w-full items-center justify-center rounded-lg bg-amber-600 px-8 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-amber-700 sm:w-auto"
-                  >
-                    Wyślij zapytanie
-                  </Link>
-                  <Link
-                    href="/uslugi/zmiana-kodow-pkd"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-amber-400 underline underline-offset-4 hover:text-amber-300"
-                  >
-                    Sprawdź szczegóły usługi →
-                  </Link>
+                <div>
+                  <h4>W cenie usługi:</h4>
+                  <ul>
+                    <Item>Przygotowanie lub sprawdzenie dokumentów do KRS</Item>
+                    <Item>Opracowanie kompletnego wniosku o zmianę wpisu</Item>
+                    <Item>Złożenie wniosku elektronicznie przez PRS</Item>
+                    <Item>Bieżąca komunikacja z sądem</Item>
+                  </ul>
                 </div>
               </div>
+              <OfferActions href="/cennik" label="Zobacz cennik →" />
+            </div>
 
-              <div
-                className={`relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 backdrop-blur-sm transition-all duration-300 hover:bg-white/15 ${
-                  popularService.popular ? "ring-2 ring-amber-400" : ""
-                }`}
-              >
-                {popularService.popular && (
-                  <span className="absolute top-4 right-4 rounded-full bg-amber-400 px-3 py-1 text-sm font-semibold text-black">
-                    Najpopularniejsze
-                  </span>
+            {mainServices.slice(1, 3).map((service) => (
+              <div key={service.title} className={`${styles.offer} ${styles.half}`}>
+                <OfferHead icon={service.icon} title={service.title} price={service.price} />
+                <p>{service.description}</p>
+                <div>
+                  <h4>Oferujemy pomoc w zakresie:</h4>
+                  <ul>{service.features.map((feature) => <Item key={feature}>{feature}</Item>)}</ul>
+                </div>
+                {service.included && (
+                  <div>
+                    <h4>W cenie usługi:</h4>
+                    <ul>{service.included.map((item) => <Item key={item}>{item}</Item>)}</ul>
+                  </div>
                 )}
-                <div className="p-6 sm:p-8">
-                  <div className="flex flex-col gap-4">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                      <div className="flex items-center gap-3">
-                        <div className="rounded-lg bg-amber-600 p-2">
-                          <PopularServiceIcon className="h-6 w-6 text-white" />
-                        </div>
-                        <div>
-                          <h3 className="text-2xl font-semibold text-white">{popularService.title}</h3>
-                          <div className="mt-1 text-2xl font-bold text-amber-400">{popularService.price}</div>
-                        </div>
-                      </div>
-                    </div>
-                    <p className="mt-2 text-justify text-base leading-relaxed text-gray-300">
-                      {popularService.description}
-                    </p>
-
-                    <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-                      <div>
-                        <h4 className="mb-3 text-lg font-semibold text-white">
-                          Oferujemy pomoc w zakresie:
-                        </h4>
-                        <ul className="space-y-2">
-                          <li className="flex items-start gap-3 text-gray-200">
-                            <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />
-                            <span className="text-base">
-                              <Link 
-                                href="/uslugi/zmiana-zarzadu-spolki-zoo"
-                                className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
-                              >
-                                Zmiany zarządu (powołanie, odwołanie, rezygnacja)
-                              </Link>
-                            </span>
-                          </li>
-                          <li className="flex items-start gap-3 text-gray-200">
-                            <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />
-                            <span className="text-base">
-                              <Link
-                                href="/uslugi/zmiana-adresu-spolki-zoo"
-                                className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
-                              >
-                                Zmiany adresu siedziby spółki
-                              </Link>
-                            </span>
-                          </li>
-                          <li className="flex items-start gap-3 text-gray-200">
-                            <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />
-                            <span className="text-base">
-                              <Link
-                                href="/uslugi/zmiana-kodow-pkd"
-                                className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
-                              >
-                                Zmiany przedmiotu działalności (PKD)
-                              </Link>
-                            </span>
-                          </li>
-                          <li className="flex items-start gap-3 text-gray-200">
-                            <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />
-                            <span className="text-base">
-                              <Link
-                                href="/uslugi/zmiana-wspolnika-spolki-zoo"
-                                className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
-                              >
-                                Zmiany wspólników (zbycie udziałów)
-                              </Link>
-                            </span>
-                          </li>
-                          <li className="flex items-start gap-3 text-gray-200">
-                            <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />
-                            <span className="text-base">
-                              <Link
-                                href="/uslugi/zmiana-umowy-spolki-zoo"
-                                className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
-                              >
-                                Zmiany sposobu reprezentacji spółki
-                              </Link>
-                            </span>
-                          </li>
-                          <li className="flex items-start gap-3 text-gray-200">
-                            <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />
-                            <span className="text-base">
-                              <Link
-                                href="/uslugi/zmiana-wspolnika-spolki-zoo"
-                                className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
-                              >
-                                Aktualizacji listy wspólników
-                              </Link>
-                            </span>
-                          </li>
-                          <li className="flex items-start gap-3 text-gray-200">
-                            <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />
-                            <span className="text-base">
-                              <Link
-                                href="/uslugi/prokurent-krs"
-                                className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
-                              >
-                                Wpis, zmiana lub wykreślenie prokurenta
-                              </Link>
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="mb-3 text-lg font-semibold text-white">
-                          W cenie usługi:
-                        </h4>
-                        <ul className="space-y-2">
-                          <li className="flex items-start gap-3 text-gray-200">
-                            <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-blue-400" />
-                            <span className="text-base">
-                              Przygotowanie lub sprawdzenie dokumentów do KRS
-                            </span>
-                          </li>
-                          <li className="flex items-start gap-3 text-gray-200">
-                            <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-blue-400" />
-                            <span className="text-base">
-                              Opracowanie kompletnego wniosku o zmianę wpisu
-                            </span>
-                          </li>
-                          <li className="flex items-start gap-3 text-gray-200">
-                            <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-blue-400" />
-                            <span className="text-base">
-                              Złożenie wniosku elektronicznie przez PRS
-                            </span>
-                          </li>
-                          <li className="flex items-start gap-3 text-gray-200">
-                            <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-blue-400" />
-                            <span className="text-base">
-                              Bieżąca komunikacja z sądem
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                    <Link
-                      href="#formularz"
-                      className="inline-flex w-full items-center justify-center rounded-lg bg-amber-600 px-8 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-amber-700 sm:w-auto"
-                    >
-                      Wyślij zapytanie
-                    </Link>
-                    <Link
-                      href="/cennik"
-                      className="inline-flex items-center gap-2 text-sm font-medium text-amber-400 underline underline-offset-4 hover:text-amber-300"
-                    >
-                      Zobacz cennik →
-                    </Link>
-                  </div>
-                </div>
+                {service.note && <p className={styles.note}><strong>Uwaga:</strong> {service.note}</p>}
+                <OfferActions href="/cennik" label="Zobacz cennik →" />
               </div>
+            ))}
+          </div>
+        </section>
 
-              <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-                {mainServices.slice(1, 3).map((service) => {
-                  const ServiceIcon = service.icon
+        <section id="formularz" className={styles.contact} aria-labelledby="formularz-heading">
+          <div className={`${styles.container} ${styles.contactGrid}`}>
+            <div>
+              <h2 id="formularz-heading">Zapytaj o realizację usługi</h2>
+              <p>Opisz, czego potrzebujesz. Odpowiemy i przedstawimy dalsze kroki.</p>
+            </div>
+            <div className={styles.contactForm}><InlineContactForm className="max-w-none" /></div>
+          </div>
+        </section>
 
-                  return (
-                    <div
-                      key={service.title}
-                      className="relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm transition-all duration-300 hover:bg-white/15 sm:p-8"
-                    >
-                      <div className="flex flex-col gap-4">
-                        <div className="flex items-center gap-3">
-                          <div className="rounded-lg bg-amber-600 p-2">
-                            <ServiceIcon className="h-6 w-6 text-white" />
-                          </div>
-                          <div>
-                            <h3 className="text-2xl font-semibold text-white">{service.title}</h3>
-                            <div className="mt-1 text-2xl font-bold text-amber-400">{service.price}</div>
-                          </div>
-                        </div>
-                        <p className="text-justify text-base leading-relaxed text-gray-300">{service.description}</p>
-                      </div>
-
-                      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-                        <div>
-                          <h4 className="mb-3 text-lg font-semibold text-white">Oferujemy pomoc w zakresie:</h4>
-                          <ul className="space-y-2">
-                            {service.features.map((feature) => (
-                              <li key={feature} className="flex items-start gap-3 text-gray-200">
-                                <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />
-                                <span className="text-sm">{feature}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        {service.included && (
-                          <div>
-                            <h4 className="mb-3 text-lg font-semibold text-white">W cenie usługi:</h4>
-                            <ul className="space-y-2">
-                              {service.included.map((item) => (
-                                <li key={item} className="flex items-start gap-3 text-gray-200">
-                                  <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-blue-400" />
-                                  <span className="text-sm">{item}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                      </div>
-
-                      {service.note && (
-                        <div className="mt-4 rounded-lg border border-amber-400/30 bg-amber-600/20 p-3">
-                          <p className="text-sm text-amber-200">
-                            <strong>Uwaga:</strong> {service.note}
-                          </p>
-                        </div>
-                      )}
-
-                      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                        <Link
-                          href="#formularz"
-                          className="inline-flex w-full items-center justify-center rounded-lg bg-amber-600 px-8 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-amber-700 sm:w-auto"
-                        >
-                          Wyślij zapytanie
-                        </Link>
-                        <Link
-                          href="/cennik"
-                          className="inline-flex items-center gap-2 text-sm font-medium text-amber-400 underline underline-offset-4 hover:text-amber-300"
-                        >
-                          Zobacz cennik →
-                        </Link>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
+        <section className={styles.warm}>
+          <div className={styles.container}>
+            <h2>Jak działamy</h2>
+            <p>Zdajemy sobie sprawę, jak czasochłonne i skomplikowane mogą być formalności związane ze zgłaszaniem zmian do KRS lub zakładaniem spółki. Dlatego nasz proces obsługi jest przejrzysty, zdalny i wygodny, niezależnie od miejsca zamieszkania klienta. Poniżej opisujemy krok po kroku, jak wygląda współpraca z nami.</p>
+            <ol className={styles.steps}>
+              <li>
+                <span className={styles.number}>1</span>
+                <div><h3>Kontakt z nami</h3><p>Skontaktuj się z nami telefonicznie, mailowo lub przez formularz kontaktowy. Wstępnie przedstaw nam, czego potrzebujesz – np. czy chodzi o zmianę wpisu w KRS, przygotowanie dokumentów, czy może założenie spółki.</p></div>
+              </li>
+              <li>
+                <span className={styles.number}>2</span>
+                <div><h3>Ustalenie zakresu usługi</h3><p>W odpowiedzi otrzymasz:</p> <ul> <li>krótką analizę Twojej sytuacji</li> <li> rekomendację najlepszego rozwiązania (np. zmiana zarządu, adresu, umowy spółki, rejestracja spółki z o.o.) </li> <li>dokładną wycenę usługi w oparciu o rzeczywisty zakres czynności</li> </ul> <p> Wszystko klarownie i bez ukrytych kosztów – obsługa zmiany wpisu w KRS kosztuje od 499 zł netto. </p></div>
+              </li>
+              <li>
+                <span className={styles.number}>3</span>
+                <div><h3>Opłacenie faktury</h3><p>Po potwierdzeniu zakresu usługi i akceptacji warunków przesyłamy Ci fakturę do opłacenia. Po zaksięgowaniu płatności – przystępujemy do działania.</p></div>
+              </li>
+              <li>
+                <span className={styles.number}>4</span>
+                <div><h3>Realizacja usługi – trzy możliwe ścieżki</h3></div>
+              </li>
+            </ol>
+            <div className={styles.three}>
+              <div className={styles.option}><h4>Opcja A: Rejestracja lub zmiana przez system S24</h4><p>Jeśli posiadasz konto w systemie S24 oraz profil zaufany lub podpis kwalifikowany:</p> <ul> <li>przygotowujemy wniosek i dokumenty</li> <li>konfigurujemy je w systemie S24 i udostępniamy Ci do podpisu</li> <li>instruujemy krok po kroku, jak podpisać i opłacić wniosek</li> </ul> <p>Całość odbywa się online, bez konieczności wysyłania dokumentów pocztą.</p></div>
+              <div className={styles.option}><h4>Opcja B: Masz już dokumenty – my składamy wniosek w PRS</h4><p>Jeśli posiadasz już komplet podpisanych dokumentów, wystarczy:</p> <ul> <li>podpisać nasze pełnomocnictwo (wzór otrzymasz od nas)</li> <li>przesłać komplet dokumentów wraz z pełnomocnictwem kurierem lub pocztą</li> </ul> <p> My zajmiemy się resztą – przygotujemy wniosek i złożymy go w Twoim imieniu przez Portal Rejestrów Sądowych (PRS). </p></div>
+              <div className={styles.option}><h4>Opcja C: Potrzebujesz dokumentów – my je przygotujemy</h4><p>Jeśli potrzebujesz pomocy w przygotowaniu dokumentów:</p> <ul> <li>przygotowujemy zamówione dokumenty zgodnie z Twoją sytuacją prawną</li> <li>przesyłamy je elektronicznie do sprawdzenia i podpisania</li> <li>po podpisaniu – odsyłasz nam komplet dokumentów i pełnomocnictwo</li> </ul> <p>Na podstawie otrzymanych materiałów przygotowujemy i składamy wniosek do KRS.</p></div>
+            </div>
+            <div className={styles.closing}>
+              <h3>Profesjonalna obsługa, zdalnie, z dowolnego miejsca</h3>
+              <p>Niezależnie od wybranej ścieżki, zapewniamy:</p> <ul> <li>kompletną obsługę zgłoszenia zmiany w KRS lub rejestracji spółki</li> <li>dostępność zdalną – możesz skorzystać z naszych usług z dowolnego miejsca w Polsce</li> <li>kontakt mailowy i telefoniczny na każdym etapie</li> <li>pomoc w uzupełnieniu dokumentów w razie wezwania przez sąd</li> </ul>
             </div>
           </div>
         </section>
 
-        <section id="formularz" className="scroll-mt-[calc(var(--site-header-height)+24px)] px-4 py-16 sm:px-6 lg:px-8" aria-labelledby="formularz-heading">
-          <div className="mx-auto max-w-xl text-center">
-            <h2 id="formularz-heading" className="mb-3 text-3xl font-bold text-white">Zapytaj o realizację usługi</h2>
-            <p className="mb-8 text-base text-white/90">
-              Opisz, czego potrzebujesz. Odpowiemy i przedstawimy dalsze kroki.
-            </p>
-            <InlineContactForm className="mx-auto" />
-          </div>
-        </section>
-
-        <section className="py-16 px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-4xl">
-            <div className="rounded-lg bg-white/10 p-6 backdrop-blur-sm sm:p-8">
-              <h2 className="mb-8 text-center text-3xl font-bold text-white">Jak działamy</h2>
-              <p className="mb-8 text-lg leading-relaxed text-white/90">
-                Zdajemy sobie sprawę, jak czasochłonne i skomplikowane mogą być formalności związane ze zgłaszaniem zmian do KRS lub zakładaniem spółki. Dlatego nasz proces obsługi jest przejrzysty, zdalny i wygodny, niezależnie od miejsca zamieszkania klienta. Poniżej opisujemy krok po kroku, jak wygląda współpraca z nami.
-              </p>
-              <div className="space-y-8">
-                <div className="flex flex-col gap-4 sm:flex-row">
-                  <div className="flex-shrink-0">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white font-bold">
-                      1
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="mb-3 text-xl font-semibold text-white">Kontakt z nami</h3>
-                    <p className="leading-relaxed text-white/90">
-                      Skontaktuj się z nami telefonicznie, mailowo lub przez formularz kontaktowy. Wstępnie przedstaw nam, czego potrzebujesz – np. czy chodzi o zmianę wpisu w KRS, przygotowanie dokumentów, czy może założenie spółki.
-                    </p>
-                  </div>
+        <section className={styles.tinted}>
+          <div className={styles.container}>
+            <h2>Dlaczego warto?</h2>
+            <div className={`${styles.three} ${styles.benefits}`}>
+              {benefits.map(({ icon: Icon, title, description }) => (
+                <div key={title}>
+                  <span className={styles.icon}><Icon size={22} aria-hidden="true" /></span>
+                  <h4>{title}</h4>
+                  <p>{description}</p>
                 </div>
-                <div className="flex flex-col gap-4 sm:flex-row">
-                  <div className="flex-shrink-0">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white font-bold">
-                      2
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="mb-3 text-xl font-semibold text-white">Ustalenie zakresu usługi</h3>
-                    <p className="mb-3 leading-relaxed text-white/90">W odpowiedzi otrzymasz:</p>
-                    <ul className="list-inside list-disc space-y-2 text-white/90">
-                      <li>krótką analizę Twojej sytuacji</li>
-                      <li>
-                        rekomendację najlepszego rozwiązania (np. zmiana zarządu, adresu, umowy spółki, rejestracja spółki z o.o.)
-                      </li>
-                      <li>dokładną wycenę usługi w oparciu o rzeczywisty zakres czynności</li>
-                    </ul>
-                    <p className="mt-3 leading-relaxed text-white/90">
-                      Wszystko klarownie i bez ukrytych kosztów – obsługa zmiany wpisu w KRS kosztuje od 499 zł netto.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex flex-col gap-4 sm:flex-row">
-                  <div className="flex-shrink-0">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white font-bold">
-                      3
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="mb-3 text-xl font-semibold text-white">Opłacenie faktury</h3>
-                    <p className="leading-relaxed text-white/90">
-                      Po potwierdzeniu zakresu usługi i akceptacji warunków przesyłamy Ci fakturę do opłacenia. Po zaksięgowaniu płatności – przystępujemy do działania.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex flex-col gap-4 sm:flex-row">
-                  <div className="flex-shrink-0">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white font-bold">
-                      4
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="mb-4 text-xl font-semibold text-white">Realizacja usługi – trzy możliwe ścieżki</h3>
-                    <div className="space-y-6">
-                      <div className="rounded-lg bg-white/5 p-4">
-                        <h4 className="mb-2 text-lg font-semibold text-white">🔹 Opcja A: Rejestracja lub zmiana przez system S24</h4>
-                        <p className="mb-2 text-sm text-white/90">Jeśli posiadasz konto w systemie S24 oraz profil zaufany lub podpis kwalifikowany:</p>
-                        <ul className="list-inside list-disc space-y-1 text-sm text-white/90">
-                          <li>przygotowujemy wniosek i dokumenty</li>
-                          <li>konfigurujemy je w systemie S24 i udostępniamy Ci do podpisu</li>
-                          <li>instruujemy krok po kroku, jak podpisać i opłacić wniosek</li>
-                        </ul>
-                        <p className="mt-2 text-sm text-white/90">Całość odbywa się online, bez konieczności wysyłania dokumentów pocztą.</p>
-                      </div>
-                      <div className="rounded-lg bg-white/5 p-4">
-                        <h4 className="mb-2 text-lg font-semibold text-white">🔹 Opcja B: Masz już dokumenty – my składamy wniosek w PRS</h4>
-                        <p className="mb-2 text-sm text-white/90">Jeśli posiadasz już komplet podpisanych dokumentów, wystarczy:</p>
-                        <ul className="list-inside list-disc space-y-1 text-sm text-white/90">
-                          <li>podpisać nasze pełnomocnictwo (wzór otrzymasz od nas)</li>
-                          <li>przesłać komplet dokumentów wraz z pełnomocnictwem kurierem lub pocztą</li>
-                        </ul>
-                        <p className="mt-2 text-sm text-white/90">
-                          My zajmiemy się resztą – przygotujemy wniosek i złożymy go w Twoim imieniu przez Portal Rejestrów Sądowych (PRS).
-                        </p>
-                      </div>
-                      <div className="rounded-lg bg-white/5 p-4">
-                        <h4 className="mb-2 text-lg font-semibold text-white">🔹 Opcja C: Potrzebujesz dokumentów – my je przygotujemy</h4>
-                        <p className="mb-2 text-sm text-white/90">Jeśli potrzebujesz pomocy w przygotowaniu dokumentów:</p>
-                        <ul className="list-inside list-disc space-y-1 text-sm text-white/90">
-                          <li>przygotowujemy zamówione dokumenty zgodnie z Twoją sytuacją prawną</li>
-                          <li>przesyłamy je elektronicznie do sprawdzenia i podpisania</li>
-                          <li>po podpisaniu – odsyłasz nam komplet dokumentów i pełnomocnictwo</li>
-                        </ul>
-                        <p className="mt-2 text-sm text-white/90">Na podstawie otrzymanych materiałów przygotowujemy i składamy wniosek do KRS.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 rounded-lg bg-white/5 p-6">
-                <h3 className="mb-4 text-xl font-semibold text-white">Profesjonalna obsługa, zdalnie, z dowolnego miejsca</h3>
-                <p className="mb-3 text-white/90">Niezależnie od wybranej ścieżki, zapewniamy:</p>
-                <ul className="list-inside list-disc space-y-2 text-white/90">
-                  <li>kompletną obsługę zgłoszenia zmiany w KRS lub rejestracji spółki</li>
-                  <li>dostępność zdalną – możesz skorzystać z naszych usług z dowolnego miejsca w Polsce</li>
-                  <li>kontakt mailowy i telefoniczny na każdym etapie</li>
-                  <li>pomoc w uzupełnieniu dokumentów w razie wezwania przez sąd</li>
-                </ul>
-              </div>
+              ))}
             </div>
+            <Link href="#formularz" className={styles.primary}>Wyślij zapytanie <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
         </section>
-
-        <section className="py-16 px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-6xl">
-            <div className="rounded-xl border border-white/20 bg-white/10 p-8 backdrop-blur-sm shadow-none">
-              <h2 className="mb-8 text-center text-3xl font-bold text-white">🛡️ Dlaczego warto?</h2>
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-                {benefits.map((benefit) => (
-                  <div key={benefit.title} className="text-center">
-                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-amber-600">
-                      <benefit.icon className="h-8 w-8 text-white" />
-                    </div>
-                    <h4 className="mb-3 text-xl font-semibold text-white">{benefit.title}</h4>
-                    <p className="text-gray-300">{benefit.description}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-12 text-center">
-                <Link
-                  href="#formularz"
-                  className="inline-flex items-center justify-center rounded-lg bg-amber-600 px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-amber-700"
-                >
-                  Wyślij zapytanie
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
       </main>
 
-      <Footer />
+      <Footer className={styles.footer} />
     </div>
   )
 }
