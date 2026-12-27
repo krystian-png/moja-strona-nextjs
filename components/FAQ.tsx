@@ -1,8 +1,6 @@
-"use client"
-
 import Link from "next/link"
-import { useState, type ReactNode } from "react"
-import { ChevronDown, HelpCircle } from "lucide-react"
+import type { ReactNode } from "react"
+import styles from "./home.module.css"
 
 interface FAQItem {
   question: string
@@ -49,7 +47,7 @@ const faqItems: FAQItem[] = [
           Więcej na ten temat przeczytasz w naszym artykule:{" "}
           <Link
             href="/artykul/obowiazek-aktualizacji-danych-krs-ryzyka-zaniechania"
-            className="text-amber-400 underline hover:text-amber-300"
+            
           >
             Obowiązek aktualizacji danych KRS – ryzyka zaniechania
           </Link>
@@ -65,7 +63,7 @@ const faqItems: FAQItem[] = [
         działamy&rdquo; na stronie{" "}
         <Link
           href="/uslugi"
-          className="text-amber-400 underline hover:text-amber-300"
+          
         >
           Usługi
         </Link>{" "}
@@ -112,7 +110,7 @@ const faqItems: FAQItem[] = [
           Więcej na ten temat przeczytasz tutaj:{" "}
           <Link
             href="/artykul/obowiazek-aktualizacji-danych-krs-ryzyka-zaniechania"
-            className="text-amber-400 underline hover:text-amber-300"
+            
           >
             Obowiązek aktualizacji danych KRS – ryzyka zaniechania
           </Link>
@@ -131,7 +129,7 @@ const faqItems: FAQItem[] = [
         notarialne. Szczegóły znajdziesz w zakładce{" "}
         <Link
           href="/cennik"
-          className="text-amber-400 underline hover:text-amber-300"
+          
         >
           Cennik
         </Link>
@@ -158,7 +156,7 @@ const faqItems: FAQItem[] = [
         znajdziesz w zakładce{" "}
         <Link
           href="/cennik"
-          className="text-amber-400 underline hover:text-amber-300"
+          
         >
           Cennik
         </Link>
@@ -174,7 +172,7 @@ const faqItems: FAQItem[] = [
         szczegółowe stawki znajdziesz w zakładce{" "}
         <Link
           href="/cennik"
-          className="text-amber-400 underline hover:text-amber-300"
+          
         >
           Cennik
         </Link>
@@ -196,76 +194,12 @@ const faqItems: FAQItem[] = [
   },
 ]
 
-function AccordionItem({
-  item,
-  isOpen,
-  onToggle,
-}: {
-  item: FAQItem
-  isOpen: boolean
-  onToggle: () => void
-}) {
-  return (
-    <div className="border-b border-white/10 last:border-b-0">
-      <button
-        onClick={onToggle}
-        className="w-full flex items-center justify-between py-5 text-left transition-colors hover:text-amber-400"
-        aria-expanded={isOpen}
-      >
-        <span className="text-lg font-medium text-white pr-4">
-          {item.question}
-        </span>
-        <ChevronDown
-          className={`h-5 w-5 text-amber-500 flex-shrink-0 transition-transform duration-300 ${
-            isOpen ? "rotate-180" : ""
-          }`}
-        />
-      </button>
-      <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-96 opacity-100 pb-5" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="text-gray-300 leading-relaxed">{item.answer}</div>
-      </div>
-    </div>
-  )
-}
-
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
-
-  const handleToggle = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
-
   return (
-    <section className="py-20" data-testid="faq-section">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-600/20 mb-6">
-            <HelpCircle className="h-8 w-8 text-amber-500" />
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Najczęściej zadawane pytania
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            Odpowiedzi na pytania dotyczące zmian w KRS, kosztów i procesu
-            zgłoszenia.
-          </p>
-        </div>
-
-        <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 sm:p-8">
-          {faqItems.map((item, index) => (
-            <AccordionItem
-              key={index}
-              item={item}
-              isOpen={openIndex === index}
-              onToggle={() => handleToggle(index)}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
+    <section className={styles.faqSection} data-testid="faq-section"><div className={`${styles.container} ${styles.faqGrid}`}>
+      <div><h2>Najczęściej zadawane pytania</h2><p>Odpowiedzi na pytania dotyczące zmian w KRS, kosztów i procesu zgłoszenia.</p></div>
+      <div className={styles.faq}>{faqItems.map(({ question, answer }) => (
+        <details key={question}><summary><h3>{question}</h3></summary>{answer}</details>))}</div>
+    </div></section>
   )
 }
