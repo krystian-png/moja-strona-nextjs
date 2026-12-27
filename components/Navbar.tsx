@@ -60,19 +60,22 @@ export default function Navbar({ contactAction = { href: "/kontakt", label: "Opi
     <header className={`sticky top-0 z-50 h-[var(--site-header-height)] border-b border-[#20376F] bg-[#111E41] text-[#FFFFFF] ${scrolled ? "shadow-[0_4px_12px_#111E4140]" : ""}`}>
       <nav aria-label="Główna nawigacja" className="mx-auto flex h-full max-w-[1280px] items-center px-4 lg:px-6">
         <BrandLogo />
-        <ul className="ml-6 hidden items-center gap-5 whitespace-nowrap lg:flex xl:ml-10 xl:gap-7">
+        <ul className="ml-6 hidden items-center gap-5 whitespace-nowrap lg:flex xl:ml-8 xl:gap-5">
           {navItems.map(({ href, label }) => <li key={href}>
             <Link href={href} aria-current={isActive(href) ? "page" : undefined} className={`relative rounded-sm text-[15px] hover:text-[#FFFFFF] ${focus} ${isActive(href) ? "font-semibold text-[#FFFFFF] after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:bg-[#E7A944]" : "font-medium text-[#DCE6F6]"}`}>{label}</Link>
           </li>)}
         </ul>
-        <div className="ml-auto hidden items-center gap-4 pl-4 lg:flex">
+        <div className="ml-auto hidden items-center gap-3 pl-4 lg:flex">
           <a href="tel:+48572234779" aria-label="Zadzwoń: 572 234 779" className={`flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-lg text-[15px] font-semibold xl:w-auto ${focus}`}><Phone size={16} aria-hidden="true" /><span className="hidden whitespace-nowrap xl:inline">572 234 779</span></a>
+          <a href="mailto:biuro@zmianakrs.pl" aria-label="Napisz: biuro@zmianakrs.pl" className={`flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-lg text-[15px] font-semibold xl:w-auto ${focus}`}><Mail size={16} aria-hidden="true" /><span className="hidden whitespace-nowrap xl:inline">biuro@zmianakrs.pl</span></a>
           <LanguageSwitcher current="pl" tone="dark" />
           <a href={contactAction.href} className={cta}>{contactAction.label}</a>
         </div>
-        <div className="ml-auto flex lg:hidden">
-          <a href="tel:+48572234779" aria-label="Zadzwoń: 572 234 779" className={`flex h-11 w-11 items-center justify-center rounded-lg ${focus}`}><Phone size={20} aria-hidden="true" /></a>
-          <button ref={menuButton} type="button" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-expanded={isMenuOpen} aria-controls="mobile-navigation" aria-label={isMenuOpen ? "Zamknij menu" : "Otwórz menu"} className={`flex h-11 w-11 items-center justify-center rounded-lg ${focus}`}>{isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
+        <div className="ml-auto flex items-center lg:hidden">
+          <LanguageSwitcher current="pl" tone="dark" compact />
+          <a href="tel:+48572234779" aria-label="Zadzwoń: 572 234 779" className={`flex h-11 w-10 items-center justify-center rounded-lg ${focus}`}><Phone size={20} aria-hidden="true" /></a>
+          <a href="mailto:biuro@zmianakrs.pl" aria-label="Napisz: biuro@zmianakrs.pl" className={`hidden h-11 w-10 items-center justify-center rounded-lg min-[350px]:flex ${focus}`}><Mail size={20} aria-hidden="true" /></a>
+          <button ref={menuButton} type="button" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-expanded={isMenuOpen} aria-controls="mobile-navigation" aria-label={isMenuOpen ? "Zamknij menu" : "Otwórz menu"} className={`flex h-11 w-10 items-center justify-center rounded-lg ${focus}`}>{isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
         </div>
         <div id="mobile-navigation" onClick={(event) => { if ((event.target as HTMLElement).closest("a")) close(); }} hidden={!isMenuOpen} className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--site-header-height))] overflow-y-auto border-t border-[#20376F] bg-[#111E41] px-4 pb-6 lg:hidden">
           <ul className="mb-5">
