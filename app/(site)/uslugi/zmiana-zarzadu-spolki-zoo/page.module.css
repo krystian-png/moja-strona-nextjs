@@ -1,4 +1,4 @@
-.page {
+html .page {
   --navy: #111E41;
   --sapphire: #20376F;
   --blue: #3459A2;
@@ -12,148 +12,148 @@
   font-size: 1.0625rem;
   line-height: 1.65;
 }
-.container { width: calc(100% - 48px); max-width: 1280px; margin-inline: auto; }
-.page main h1, .page main h2, .page main h3 { font-weight: 700; line-height: 1.2; text-wrap: balance; }
-.page main h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); letter-spacing: -.035em; margin-bottom: 24px; }
-.page main h2 { font-size: clamp(1.75rem, 2.5vw, 2.5rem); letter-spacing: -.025em; margin-bottom: 24px; }
-.page main h3 { font-size: 1.375rem; color: var(--sapphire); margin-bottom: 16px; }
-.page main p { margin-bottom: 20px; }
-.page main a { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
-.page main a:hover { text-decoration-thickness: 2px; }
-.page :is(a, button, summary, input, textarea):focus-visible { outline: 3px solid var(--sapphire); outline-offset: 4px; }
-.page main [id] { scroll-margin-top: calc(var(--site-header-height) + 24px); }
-.hero { background: var(--warm); padding-block: 64px; }
-.heroGrid { display: grid; gap: 48px; align-items: start; }
-.page .serviceLine { font-size: .9375rem; font-weight: 600; color: var(--sapphire); margin-bottom: 0; }
-.priceCard { background: var(--white); border: 1px solid var(--line); border-top: 8px solid var(--amber); border-radius: 16px; padding: 32px; }
-.page .heroPrice { font-size: 1.5rem; line-height: 1.35; margin-bottom: 20px; }
-.heroPrice strong { display: block; font-size: clamp(2rem, 3vw, 2.75rem); letter-spacing: -.035em; margin-top: 6px; }
-.page main :is(.primary, .secondary) { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 20px; min-height: 50px; border-radius: 8px; font-weight: 700; line-height: 1.4; text-decoration: none; text-align: center; }
-.page main .primary { background: var(--amber); color: var(--navy); border: 2px solid var(--amber); }
-.page main .secondary { background: var(--white); color: var(--sapphire); border: 2px solid var(--line); }
-.page main :is(.primary, .secondary):hover { text-decoration: underline; text-underline-offset: 4px; box-shadow: inset 0 0 0 2px var(--sapphire); }
-.priceCard :is(.primary, .secondary) { display: flex !important; width: 100%; margin-top: 12px; }
+html .container { width: calc(100% - 48px); max-width: 1280px; margin-inline: auto; }
+html .page main h1, html .page main h2, html .page main h3 { font-weight: 700; line-height: 1.2; text-wrap: balance; }
+html .page main h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); letter-spacing: -.035em; margin-bottom: 24px; }
+html .page main h2 { font-size: clamp(1.75rem, 2.5vw, 2.5rem); letter-spacing: -.025em; margin-bottom: 24px; }
+html .page main h3 { font-size: 1.375rem; color: var(--sapphire); margin-bottom: 16px; }
+html .page main p { margin-bottom: 20px; }
+html .page main a { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+html .page main a:hover { text-decoration-thickness: 2px; }
+html .page :is(a, button, summary, input, textarea):focus-visible { outline: 3px solid var(--sapphire); outline-offset: 4px; }
+html .page main [id] { scroll-margin-top: calc(var(--site-header-height) + 24px); }
+html .hero { background: var(--warm); padding-block: 64px; }
+html .heroGrid { display: grid; gap: 48px; align-items: start; }
+html .page .serviceLine { font-size: .9375rem; font-weight: 600; color: var(--sapphire); margin-bottom: 0; }
+html .priceCard { background: var(--white); border: 1px solid var(--line); border-top: 8px solid var(--amber); border-radius: 16px; padding: 32px; }
+html .page .heroPrice { font-size: 1.5rem; line-height: 1.35; margin-bottom: 20px; }
+html .heroPrice strong { display: block; font-size: clamp(2rem, 3vw, 2.75rem); letter-spacing: -.035em; margin-top: 6px; }
+html .page main :is(.primary, .secondary) { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 20px; min-height: 50px; border-radius: 8px; font-weight: 700; line-height: 1.4; text-decoration: none; text-align: center; }
+html .page main .primary { background: var(--amber); color: var(--navy); border: 2px solid var(--amber); }
+html .page main .secondary { background: var(--white); color: var(--sapphire); border: 2px solid var(--line); }
+html .page main :is(.primary, .secondary):hover { text-decoration: underline; text-underline-offset: 4px; box-shadow: inset 0 0 0 2px var(--sapphire); }
+html .priceCard :is(.primary, .secondary) { display: flex !important; width: 100%; margin-top: 12px; }
 
-.section, .tinted, .scope, .cooperation, .faqSection, .contact { padding-block: 64px; }
-.container > h2 + p { max-width: 68ch; }
-.tinted { background: var(--mist); }
-.cooperation { background: var(--warm); }
-.page main .eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--sapphire); margin-bottom: 12px; }
-.situationGrid { display: grid; gap: 24px; margin-top: 32px; }
-.situationCard, .knowledge, .feeCard, .readingCard { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 32px; min-width: 0; }
-.situationCard { display: flex; flex-direction: column; }
-.page main :is(.situationCard, .knowledge, .feeCard, .readingCard, .priceCard, .fullOffer, .readyOffer) { transition: border-color 150ms, transform 150ms, box-shadow 150ms; }
-.page main :is(.situationCard, .knowledge:has(a), .feeCard, .readingCard, .priceCard, .fullOffer, .readyOffer):hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(17,30,65,.08); }
-.icon { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; background: var(--navy); color: var(--amber); }
-.situationHeading .icon { margin-bottom: 24px; }
-.page main .situationHeading h3 { color: var(--navy); margin-bottom: 8px; }
-.page main .situationSub { font-size: 15px; color: var(--sapphire); margin-bottom: 24px; }
-.situationBody { display: flex; flex-direction: column; flex: 1; font-size: 16px; }
-.cardFooter { display: flex; flex-direction: column; align-items: start; gap: 12px; margin-top: auto; border-top: 1px solid var(--line); padding-top: 20px; }
-.cardFooter a { font-weight: 700; }
-.scope { background: var(--navy); color: var(--white); }
-.page main .scope .eyebrow { color: var(--amber); }
-.scope .container > p:not(.eyebrow) { color: var(--line); }
-.offerGrid { display: grid; gap: 24px; align-items: start; margin-top: 32px; }
-.fullOffer, .readyOffer { min-width: 0; padding: 32px; border: 1px solid var(--line); border-radius: 16px; }
-.fullOffer { border-top: 6px solid var(--amber); background: var(--white); color: var(--navy); }
-.page main .fullOffer h3 { color: var(--navy); }
-.readyOffer { background: transparent; border-color: var(--sapphire); }
-.page main .readyOffer h3 { color: var(--white); }
-.readyOffer p { color: var(--line); }
-.page main .readyOffer .secondary { background: transparent; color: var(--white); border: 1px solid var(--white); }
-.page main .readyOffer .secondary:hover { background: var(--sapphire); box-shadow: none; }
-.scope :is(a, button):focus-visible { outline-color: var(--amber); }
-.offerPrice { font-size: 18px; }
-.offerPrice strong { display: block; margin-top: 8px; font-size: 44px; font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
-.fullOffer ul { list-style: none; padding: 0; margin-bottom: 28px; }
-.fullOffer li { display: flex; align-items: start; gap: 12px; margin-bottom: 16px; }
-.fullOffer li svg { flex-shrink: 0; color: var(--blue); margin-top: 4px; }
-.page .listTitle { font-weight: 600; margin-bottom: 12px; }
-.fullOffer > a { display: table; margin-top: 20px; }
-.page main .fullOffer .primary { display: flex; width: 100%; }
-.page .note { margin-top: 24px; margin-bottom: 0; font-size: 15px; }
-.steps { display: grid; gap: 32px; margin-top: 36px; list-style: none; padding: 0; }
-.steps li { min-width: 0; position: relative; padding-left: 80px; }
-.steps li:not(:last-child)::after { content: ""; position: absolute; width: 2px; background: var(--line); left: 27px; top: 28px; height: calc(100% + 32px); }
-.stepNumber { position: absolute; top: 0; left: 0; z-index: 1; display: grid; place-items: center; background: var(--navy); color: var(--amber); width: 56px; height: 56px; border-radius: 50%; font-size: 22px; font-weight: 700; }
-.page main .steps h3 { color: var(--navy); }
-.page .steps p { margin-bottom: 0; }
-.knowledgeGrid { display: grid; gap: 24px; margin-top: 24px; }
-.page main :is(.knowledge, .feeCard) h2 { font-size: 22px; color: var(--navy); letter-spacing: -.015em; }
-.knowledge, .feeCard { font-size: 16px; }
-.knowledge p:last-child { margin-bottom: 0; }
-.feeCard { display: grid; gap: 32px; margin-top: 24px; align-items: start; }
-.fees { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
-.fees caption { text-align: left; font-weight: 700; padding-bottom: 12px; color: var(--sapphire); }
-.fees :is(th, td) { padding: 16px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; vertical-align: top; }
-.fees thead { background: var(--mist); }
-.fees th:first-child { width: 64%; }
-.fees tbody th { font-weight: 400; }
-.fees td, .fees thead th:last-child { text-align: right; font-weight: 700; }
-.reading { display: grid; gap: 24px; list-style: none; padding: 0; margin-top: 32px; }
-.reading li { min-width: 0; display: flex; }
-.page main .readingCard { display: flex; align-items: center; gap: 20px; width: 100%; font-size: 16px; font-weight: 700; color: var(--navy); text-decoration: none; }
-.readingCard > span:nth-child(2) { flex: 1; }
-.readingCard > svg { color: var(--blue); flex-shrink: 0; }
-.faqSection { background: var(--white); border-top: 1px solid var(--line); }
-.faqGrid { display: grid; gap: 32px; align-items: start; }
-.page main .questionButton { display: inline-flex; justify-content: center; padding: 14px 20px; min-height: 50px; border: 1px solid var(--navy); border-radius: 8px; color: var(--navy); font-weight: 700; text-decoration: none; transition: background 150ms; }
-.page main .questionButton:hover { background: var(--mist); }
-.faq { border-top: 1px solid var(--line); }
-.faq details { border-bottom: 1px solid var(--line); padding: 24px 0; }
-.faq summary { cursor: pointer; font-weight: 700; color: var(--sapphire); padding-right: 12px; }
-.page main .faq summary h3 { display: inline; font-size: 1.0625rem; line-height: 1.65; margin: 0; letter-spacing: normal; }
-.page .faq p { margin-top: 20px; margin-bottom: 0; }
-.contact { background: var(--navy); color: var(--white); }
-.contactGrid { display: grid; gap: 48px; align-items: start; }
-.contactDetails { font-style: normal; margin-top: 32px; }
-.page .contactDetails p { margin-bottom: 12px; }
-.page main .contact a { color: var(--amber); }
-.contact :is(a, button, input, textarea):focus-visible { outline-color: var(--white); }
-.contactForm { min-width: 0; }
-.contactForm > div { max-width: none; background: var(--navy); border-color: var(--line); backdrop-filter: none; }
-.contactForm input, .contactForm textarea { color: var(--navy); background: var(--white); border-color: var(--line); --tw-ring-color: var(--line); }
-.contactForm :is(input, textarea)::placeholder { color: var(--sapphire); }
-.contactForm form > p { color: var(--line); }
-.page .contactForm button[type="submit"], .page .contactForm button[type="submit"]:is(:hover, :focus, :disabled) { color: var(--navy); background: var(--amber); opacity: 1; }
-.page .contactForm button[type="submit"]:is(:hover, :focus) { box-shadow: inset 0 0 0 2px var(--white); }
-.page .contactForm button[type="submit"]:disabled { cursor: wait; border: 2px dashed var(--navy); text-decoration: underline; }
-.page .contactForm a[href="/polityka-prywatnosci"] { color: var(--amber); }
-.footer { margin-top: 0; background: var(--navy); color: var(--white); border-top: 1px solid var(--line); }
-.footer > div { max-width: 1328px; margin-inline: auto; padding-inline: 24px; }
-.footer p, .footer ul, .footer a, .footer button { color: var(--line); }
-.footer a:hover, .footer button:hover { color: var(--white); }
-.footer :global(.bg-blue-600) { background: var(--sapphire); }
-.footer :global(.border-gray-600), .footer :global(.border-gray-700) { border-color: var(--sapphire); }
+html .section, html .tinted, html .scope, html .cooperation, html .faqSection, html .contact { padding-block: 64px; }
+html .container > h2 + p { max-width: 68ch; }
+html .tinted { background: var(--mist); }
+html .cooperation { background: var(--warm); }
+html .page main .eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--sapphire); margin-bottom: 12px; }
+html .situationGrid { display: grid; gap: 24px; margin-top: 32px; }
+html .situationCard, html .knowledge, html .feeCard, html .readingCard { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 32px; min-width: 0; }
+html .situationCard { display: flex; flex-direction: column; }
+html .page main :is(.situationCard, .knowledge, .feeCard, .readingCard, .priceCard, .fullOffer, .readyOffer) { transition: border-color 150ms, transform 150ms, box-shadow 150ms; }
+html .page main :is(.situationCard, .knowledge:has(a), .feeCard, .readingCard, .priceCard, .fullOffer, .readyOffer):hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(17,30,65,.08); }
+html .icon { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; background: var(--navy); color: var(--amber); }
+html .situationHeading .icon { margin-bottom: 24px; }
+html .page main .situationHeading h3 { color: var(--navy); margin-bottom: 8px; }
+html .page main .situationSub { font-size: 15px; color: var(--sapphire); margin-bottom: 24px; }
+html .situationBody { display: flex; flex-direction: column; flex: 1; font-size: 16px; }
+html .cardFooter { display: flex; flex-direction: column; align-items: start; gap: 12px; margin-top: auto; border-top: 1px solid var(--line); padding-top: 20px; }
+html .cardFooter a { font-weight: 700; }
+html .scope { background: var(--navy); color: var(--white); }
+html .page main .scope .eyebrow { color: var(--amber); }
+html .scope .container > p:not(.eyebrow) { color: var(--line); }
+html .offerGrid { display: grid; gap: 24px; align-items: start; margin-top: 32px; }
+html .fullOffer, html .readyOffer { min-width: 0; padding: 32px; border: 1px solid var(--line); border-radius: 16px; }
+html .fullOffer { border-top: 6px solid var(--amber); background: var(--white); color: var(--navy); }
+html .page main .fullOffer h3 { color: var(--navy); }
+html .readyOffer { background: transparent; border-color: var(--sapphire); }
+html .page main .readyOffer h3 { color: var(--white); }
+html .readyOffer p { color: var(--line); }
+html .page main .readyOffer .secondary { background: transparent; color: var(--white); border: 1px solid var(--white); }
+html .page main .readyOffer .secondary:hover { background: var(--sapphire); box-shadow: none; }
+html .scope :is(a, button):focus-visible { outline-color: var(--amber); }
+html .offerPrice { font-size: 18px; }
+html .offerPrice strong { display: block; margin-top: 8px; font-size: 44px; font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
+html .fullOffer ul { list-style: none; padding: 0; margin-bottom: 28px; }
+html .fullOffer li { display: flex; align-items: start; gap: 12px; margin-bottom: 16px; }
+html .fullOffer li svg { flex-shrink: 0; color: var(--blue); margin-top: 4px; }
+html .page .listTitle { font-weight: 600; margin-bottom: 12px; }
+html .fullOffer > a { display: table; margin-top: 20px; }
+html .page main .fullOffer .primary { display: flex; width: 100%; }
+html .page .note { margin-top: 24px; margin-bottom: 0; font-size: 15px; }
+html .steps { display: grid; gap: 32px; margin-top: 36px; list-style: none; padding: 0; }
+html .steps li { min-width: 0; position: relative; padding-left: 80px; }
+html .steps li:not(:last-child)::after { content: ""; position: absolute; width: 2px; background: var(--line); left: 27px; top: 28px; height: calc(100% + 32px); }
+html .stepNumber { position: absolute; top: 0; left: 0; z-index: 1; display: grid; place-items: center; background: var(--navy); color: var(--amber); width: 56px; height: 56px; border-radius: 50%; font-size: 22px; font-weight: 700; }
+html .page main .steps h3 { color: var(--navy); }
+html .page .steps p { margin-bottom: 0; }
+html .knowledgeGrid { display: grid; gap: 24px; margin-top: 24px; }
+html .page main :is(.knowledge, .feeCard) h2 { font-size: 22px; color: var(--navy); letter-spacing: -.015em; }
+html .knowledge, html .feeCard { font-size: 16px; }
+html .knowledge p:last-child { margin-bottom: 0; }
+html .feeCard { display: grid; gap: 32px; margin-top: 24px; align-items: start; }
+html .fees { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+html .fees caption { text-align: left; font-weight: 700; padding-bottom: 12px; color: var(--sapphire); }
+html .fees :is(th, td) { padding: 16px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; vertical-align: top; }
+html .fees thead { background: var(--mist); }
+html .fees th:first-child { width: 64%; }
+html .fees tbody th { font-weight: 400; }
+html .fees td, html .fees thead th:last-child { text-align: right; font-weight: 700; }
+html .reading { display: grid; gap: 24px; list-style: none; padding: 0; margin-top: 32px; }
+html .reading li { min-width: 0; display: flex; }
+html .page main .readingCard { display: flex; align-items: center; gap: 20px; width: 100%; font-size: 16px; font-weight: 700; color: var(--navy); text-decoration: none; }
+html .readingCard > span:nth-child(2) { flex: 1; }
+html .readingCard > svg { color: var(--blue); flex-shrink: 0; }
+html .faqSection { background: var(--white); border-top: 1px solid var(--line); }
+html .faqGrid { display: grid; gap: 32px; align-items: start; }
+html .page main .questionButton { display: inline-flex; justify-content: center; padding: 14px 20px; min-height: 50px; border: 1px solid var(--navy); border-radius: 8px; color: var(--navy); font-weight: 700; text-decoration: none; transition: background 150ms; }
+html .page main .questionButton:hover { background: var(--mist); }
+html .faq { border-top: 1px solid var(--line); }
+html .faq details { border-bottom: 1px solid var(--line); padding: 24px 0; }
+html .faq summary { cursor: pointer; font-weight: 700; color: var(--sapphire); padding-right: 12px; }
+html .page main .faq summary h3 { display: inline; font-size: 1.0625rem; line-height: 1.65; margin: 0; letter-spacing: normal; }
+html .page .faq p { margin-top: 20px; margin-bottom: 0; }
+html .contact { background: var(--navy); color: var(--white); }
+html .contactGrid { display: grid; gap: 48px; align-items: start; }
+html .contactDetails { font-style: normal; margin-top: 32px; }
+html .page .contactDetails p { margin-bottom: 12px; }
+html .page main .contact a { color: var(--amber); }
+html .contact :is(a, button, input, textarea):focus-visible { outline-color: var(--white); }
+html .contactForm { min-width: 0; }
+html .contactForm > div { max-width: none; background: var(--navy); border-color: var(--line); backdrop-filter: none; }
+html .contactForm input, html .contactForm textarea { color: var(--navy); background: var(--white); border-color: var(--line); --tw-ring-color: var(--line); }
+html .contactForm :is(input, textarea)::placeholder { color: var(--sapphire); }
+html .contactForm form > p { color: var(--line); }
+html .page .contactForm button[type="submit"], html .page .contactForm button[type="submit"]:is(:hover, :focus, :disabled) { color: var(--navy); background: var(--amber); opacity: 1; }
+html .page .contactForm button[type="submit"]:is(:hover, :focus) { box-shadow: inset 0 0 0 2px var(--white); }
+html .page .contactForm button[type="submit"]:disabled { cursor: wait; border: 2px dashed var(--navy); text-decoration: underline; }
+html .page .contactForm a[href="/polityka-prywatnosci"] { color: var(--amber); }
+html .footer { margin-top: 0; background: var(--navy); color: var(--white); border-top: 1px solid var(--line); }
+html .footer > div { max-width: 1328px; margin-inline: auto; padding-inline: 24px; }
+html .footer p, html .footer ul, html .footer a, html .footer button { color: var(--line); }
+html .footer a:hover, html .footer button:hover { color: var(--white); }
+html .footer :global(.bg-blue-600) { background: var(--sapphire); }
+html .footer :global(.border-gray-600), html .footer :global(.border-gray-700) { border-color: var(--sapphire); }
 
 @media (min-width: 768px) {
-  .situationGrid, .knowledgeGrid, .reading { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .situationCard:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; }
-  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .steps li { padding: 0; }
-  .stepNumber { position: relative; margin-bottom: 24px; }
-  .steps li:not(:last-child)::after { left: 28px; top: 27px; height: 2px; width: calc(100% + 32px); }
+  html .situationGrid, html .knowledgeGrid, html .reading { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html .situationCard:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; }
+  html .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html .steps li { padding: 0; }
+  html .stepNumber { position: relative; margin-bottom: 24px; }
+  html .steps li:not(:last-child)::after { left: 28px; top: 27px; height: 2px; width: calc(100% + 32px); }
 }
 @media (min-width: 1024px) {
-  .hero, .section, .tinted, .scope, .cooperation, .faqSection, .contact { padding-block: 96px; }
-  .heroGrid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-  .offerGrid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .feeCard { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
-  .faqGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 64px; }
-  .contactGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; }
+  html .hero, html .section, html .tinted, html .scope, html .cooperation, html .faqSection, html .contact { padding-block: 96px; }
+  html .heroGrid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  html .offerGrid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  html .feeCard { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+  html .faqGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 64px; }
+  html .contactGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; }
 }
 @media (max-width: 639px) {
-  .container { width: calc(100% - 32px); }
-  .hero, .section, .tinted, .scope, .cooperation, .faqSection, .contact { padding-block: 48px; }
-  .heroGrid, .contactGrid { gap: 28px; }
-  .priceCard, .fullOffer, .readyOffer, .situationCard, .knowledge, .feeCard, .page main .readingCard { padding: 24px; }
-  .offerPrice strong { font-size: 36px; }
-  .fees :is(th, td) { padding: 12px 8px; font-size: 15px; }
-  .fees th:first-child { width: 60%; }
-  .page main .readingCard { gap: 12px; }
+  html .container { width: calc(100% - 32px); }
+  html .hero, html .section, html .tinted, html .scope, html .cooperation, html .faqSection, html .contact { padding-block: 48px; }
+  html .heroGrid, html .contactGrid { gap: 28px; }
+  html .priceCard, html .fullOffer, html .readyOffer, html .situationCard, html .knowledge, html .feeCard, html .page main .readingCard { padding: 24px; }
+  html .offerPrice strong { font-size: 36px; }
+  html .fees :is(th, td) { padding: 12px 8px; font-size: 15px; }
+  html .fees th:first-child { width: 60%; }
+  html .page main .readingCard { gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page main :is(.situationCard, .knowledge:has(a), .feeCard, .readingCard, .priceCard, .fullOffer, .readyOffer) { transition: none; }
-  .page main :is(.situationCard, .knowledge:has(a), .feeCard, .readingCard, .priceCard, .fullOffer, .readyOffer):hover { transform: none; }
+  html .page main :is(.situationCard, .knowledge:has(a), .feeCard, .readingCard, .priceCard, .fullOffer, .readyOffer) { transition: none; }
+  html .page main :is(.situationCard, .knowledge:has(a), .feeCard, .readingCard, .priceCard, .fullOffer, .readyOffer):hover { transform: none; }
 }
