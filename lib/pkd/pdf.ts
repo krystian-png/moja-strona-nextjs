@@ -10,7 +10,7 @@ export const nazwaPliku = (r: Raport) => `Raport_PKD_KRS_${r.krs}.pdf`;
 
 export function dokumentPdf(r: Raport, p: Podsumowanie, dzis: Date): any {
   const h = (text: string) => ({ text, style: 'h', margin: [0, 14, 0, 6] });
-  const kom = (kod: string, nazwa: string, kolor: string) => ({ stack: [{ text: kod, bold: true, color: /^\d/.test(kod) ? kolor : kod === '–' ? SZARY : '#991B1B' }, ...(nazwa ? [{ text: nazwa, fontSize: 9, color: SZARY }] : [])] });
+  const kom = (kod: string, nazwa: string, kolor: string) => ({ stack: [{ text: kod, bold: true, color: /^\d/.test(kod) ? kolor : kod === '–' ? SZARY : kod === 'bez zmian' ? '#166534' : '#991B1B' }, ...(nazwa ? [{ text: nazwa, fontSize: 9, color: SZARY }] : [])] });
   const linie = { hLineWidth: (i: number) => (i < 2 ? 0 : 0.5), vLineWidth: () => 0, hLineColor: () => '#CBD5E1', paddingTop: () => 4, paddingBottom: () => 4, paddingLeft: () => 10, paddingRight: () => 10 };
   return {
     info: { title: `Raport o kodach PKD, KRS ${r.krs}`, author: 'ZmianaKRS.pl' },

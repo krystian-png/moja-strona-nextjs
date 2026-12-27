@@ -53,7 +53,7 @@ const jest = (x: Uwaga | null): x is Uwaga => x !== null;
 export function podsumuj(r: Raport, dzis: Date): Podsumowanie {
   const l = r.licznik;
   const wiersz = (w: Wiersz): WierszTabeli => w.skutek === 'JUZ_2025'
-    ? { bylo: '–', byloNazwa: 'kod wpisany już według PKD 2025', jest: w.symbol, jestNazwa: zdanie(w.opis) }
+    ? { bylo: w.symbol, byloNazwa: zdanie(w.opis), jest: 'bez zmian', jestNazwa: 'to już aktualny kod PKD 2025' }
     : { bylo: w.symbol, byloNazwa: zdanie(w.opis), jest: w.po?.symbol ?? (w.skutek === 'WYKRESLENIE' ? 'wykreślenie' : 'do ustalenia'), jestNazwa: w.po?.nazwa ?? '' };
   const glowneNajpierw = [...r.wiersze].sort((a, b) => Number(b.przewazajaca) - Number(a.przewazajaca));
   const baza = { kolumny: ['Teraz w KRS', 'Po zmianie przez system'] as [string, string], tabela: glowneNajpierw.map(wiersz),
@@ -89,7 +89,8 @@ export function podsumuj(r: Raport, dzis: Date): Podsumowanie {
 
   // PO_ZMIANIE
   const z = r.zmiana;
-  const obecne = glowneNajpierw.map((w) => ({ bylo: '–', byloNazwa: '', jest: w.symbol, jestNazwa: zdanie(w.opis) }));
+  const przyZmianie = new Set(z?.jest.map((k) => k.symbol));
+  const obecne = glowneNajpierw.map((w) => ({ bylo: '–', byloNazwa: przyZmianie.has(w.symbol) ? 'kod dodany przy tej zmianie' : 'kod z innego wpisu', jest: w.symbol, jestNazwa: zdanie(w.opis) }));
   if (z?.tryb === 'AUTOMAT') {
     const uwagi = z.dawne.map((w) => uwaga(w, true)).filter(jest);
     const wykr = z.dawne.filter((w) => w.skutek === 'WYKRESLENIE').length;
@@ -104,11 +105,11 @@ export function podsumuj(r: Raport, dzis: Date): Podsumowanie {
         ? ['Porównaj kody z punktu „Na co uważać” z tym, czym spółka faktycznie się zajmuje.', 'Jeśli czegoś brakuje albo kod nie pasuje, wybierz właściwy i sprawdź, czy mieści się w umowie spółki.', 'Złóż wniosek o zmianę wpisu w KRS. ' + oplata(dzis)]
         : ['Sprawdź, czy kody z tabeli opisują działalność spółki.'] };
   }
-  return { ...baza, kolumny: ['Było', 'Jest'], tytul: 'Spółka ma już w KRS kody PKD 2025',
+  return { ...baza, kolumny: z ? ['Było', 'Jest'] : ['Teraz w KRS', 'Stan'], tytul: 'Spółka ma już w KRS kody PKD 2025',
     ekran: [z ? `Zmieniono je na wniosek, wpisem z ${z.dataWpisu} r.` : 'Wszystkie kody wpisano według nowej klasyfikacji.'],
     rada: 'W związku z przejściem na PKD 2025 nie musisz już nic robić.',
     tabela: z ? [...z.bylo.map((k) => ({ bylo: k.symbol, byloNazwa: zdanie(k.nazwa), jest: k.nastepca ?? 'usunięty', jestNazwa: zdanie(z.jest.find((x) => x.symbol === k.nastepca)?.nazwa ?? '') })),
-      ...obecne.filter((x) => !z.bylo.some((k) => k.nastepca === x.jest))] : obecne,
+      ...obecne.filter((x) => !z.bylo.some((k) => k.nastepca === x.jest))] : baza.tabela,
     uwagi: [], przycisk: null, coDalej: ['Zmień kody dopiero wtedy, gdy zmieni się działalność spółki.'] };
 }
 
