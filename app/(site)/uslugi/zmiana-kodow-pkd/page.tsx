@@ -5,6 +5,7 @@ import { ChevronDown, Phone } from "lucide-react"
 
 import Footer from "@/components/Footer"
 import Navbar from "@/components/Navbar"
+import WyszukiwarkaPkd from "@/components/pkd/WyszukiwarkaPkd"
 import PkdLookup from "@/components/services/PkdLookup"
 import { brandName, organizationSchema, siteUrl } from "@/lib/seo"
 
@@ -65,7 +66,7 @@ export default function ZmianaKodowPkdPage() {
               <p>Wymiana nastąpi bez wniosku spółki i bez badania, czym spółka faktycznie się zajmuje. Przy 455 kodach PKD 2007 zakres został w nowej klasyfikacji rozdzielony między kilka kodów — wtedy system wybiera jeden z nich za spółkę. Przy 112 z nich klucze przejścia w ogóle nie wskazują, który to ma być.</p>
               <p>Zobacz, co stanie się ze starymi kodami PKD Twojej spółki po 31 grudnia 2026 r. Wpisz kod z odpisu z KRS — wyszukiwarka pokaże, na jaki kod PKD 2025 zostanie zamieniony albo czy zostanie wykreślony bez zastąpienia.</p>
               </div>
-              <div id="wyszukiwarka" className={styles.lookup}><PkdLookup /></div>
+              <div id="wyszukiwarka" className={styles.lookup}><WyszukiwarkaPkd stara={<PkdLookup />} /></div>
               <p className={styles.disclaimer}>Wynik automatycznej aktualizacji PKD 2007 → PKD 2025 w Krajowym Rejestrze Sądowym. Obliczony na podstawie kluczy przejścia opublikowanych przez Główny Urząd Statystyczny — dla kodu na każdym poziomie, od samego działu po pełny numer. Narzędzie ma charakter informacyjny i nie zastępuje analizy konkretnego przypadku.</p>
           </div>
         </section>
