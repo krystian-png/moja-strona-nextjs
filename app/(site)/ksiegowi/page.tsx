@@ -3,11 +3,11 @@ import Script from "next/script"
 
 import Footer from "@/components/Footer"
 import Navbar from "@/components/Navbar"
-import accountantsBackground from "@/public/images/miejsce-pracy-ksiegowego-kawa-dokumenty-atmosfera-zaufania-profesjonalna-wspolpraca-obsluga-krs.webp"
 import { brandName, organizationSchema, siteUrl } from "@/lib/seo"
 import { Calculator, Clock, FileText, TrendingUp, Users } from "lucide-react"
 
 import InlineContactForm from "../uslugi/_components/InlineContactForm"
+import styles from "./ksiegowi.module.css"
 
 const pageUrl = `${siteUrl}/ksiegowi`
 
@@ -54,8 +54,6 @@ export const metadata: Metadata = {
     images: [`${siteUrl}/images/krs-services.png`],
   },
 }
-
-const containerPadding = "w-full px-4 sm:px-6 lg:px-12 xl:px-20 2xl:px-32"
 
 const accountantBenefits = [
   {
@@ -136,172 +134,96 @@ const cooperationProcess = [
   },
 ]
 
-
 export default function AccountantsPage() {
   return (
-    <div className="relative min-h-screen text-white">
+    <div className={styles.page}>
       <Script id="ksiegowi-structured-data" type="application/ld+json">
         {JSON.stringify(structuredData)}
       </Script>
 
-      <div
-        className="fixed inset-0 -z-20"
-        style={{
-          backgroundImage: `url(${accountantsBackground.src})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-        aria-hidden
-      />
-      
-      <div className="fixed inset-0 -z-10 bg-slate-950/60" aria-hidden />
-
       <Navbar />
 
-      <main className="relative flex flex-col gap-12 mt-14 pb-0">
-        <section className="relative pt-16 pb-6 text-white overflow-hidden">
-          <div className={`relative z-10 text-center ${containerPadding}`}>
-            <div className="mx-auto max-w-4xl">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 sm:mb-8 leading-tight">
-                Współpraca z <span className="text-amber-400">biurami rachunkowymi</span>
-              </h1>
-              <p className="text-lg sm:text-xl md:text-2xl mb-8 sm:mb-12 text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                Profesjonalne wsparcie w zakresie wpisów do KRS. Pozwól nam zająć się formalnościami, podczas gdy Ty skupiasz się
-                na księgowości.
-              </p>
+      <main>
+        <section className={styles.hero}>
+          <div className={styles.container}>
+            <h1>Współpraca z biurami rachunkowymi</h1>
+            <p className={styles.lead}>Profesjonalne wsparcie w zakresie wpisów do KRS. Pozwól nam zająć się formalnościami, podczas gdy Ty skupiasz się na księgowości.</p>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className={`${styles.container} ${styles.split}`}>
+            <h2>Problem, który dobrze znacie</h2>
+            <div>
+              <p>Wielu klientów uważa, że formalności związane ze zmianami wpisów w Krajowym Rejestrze Sądowym (KRS) – zmiana adresu, aktualizacja kodów PKD, zmiana zarządu czy inne modyfikacje – powinny być wliczone w usługi księgowe i niechętnie płaci za nie dodatkowo.</p>
+              <p>Z kolei dla Was, jako biura, wykonywanie tych czynności „po kosztach” lub bez odpowiedniego wynagrodzenia to nie tylko strata czasu, ale i ryzyko błędów oraz odpowiedzialności prawnej, zwłaszcza jeśli nie macie specjalistycznej wiedzy w zakresie prawa spółek i procedur rejestrowych.</p>
             </div>
           </div>
         </section>
 
-        <section className="relative py-6 text-white overflow-hidden">
-          <div className={containerPadding}>
-            <div className="bg-black/30 backdrop-blur-sm rounded-lg p-6 sm:p-8 border border-white/20">
-              <div className="text-center mb-10">
-                <h2 className="text-3xl font-bold text-white mb-5">Problem, który dobrze znacie</h2>
-                <div className="text-left space-y-3.5">
-                  <p className="text-lg text-gray-200 leading-relaxed">
-                    Wielu klientów uważa, że formalności związane ze zmianami wpisów w Krajowym Rejestrze Sądowym (KRS) – zmiana
-                    adresu, aktualizacja kodów PKD, zmiana zarządu czy inne modyfikacje – powinny być wliczone w usługi księgowe i
-                    niechętnie płaci za nie dodatkowo.
-                  </p>
-                  <p className="text-lg text-gray-200 leading-relaxed">
-                    Z kolei dla Was, jako biura, wykonywanie tych czynności „po kosztach” lub bez odpowiedniego wynagrodzenia to nie
-                    tylko strata czasu, ale i ryzyko błędów oraz odpowiedzialności prawnej, zwłaszcza jeśli nie macie specjalistycznej
-                    wiedzy w zakresie prawa spółek i procedur rejestrowych.
-                  </p>
+        <section className={styles.tinted}>
+          <div className={styles.container}>
+            <h2>Nasze rozwiązanie – profesjonalne wsparcie</h2>
+            <p>Oferujemy Państwu <strong>kompleksową obsługę wpisów i zmian w KRS</strong>, która pozwoli Wam:</p>
+            <div className={styles.cards}>
+              {accountantBenefits.map(({ icon: Icon, title, description }) => (
+                <div key={title} className={styles.card}>
+                  <span className={styles.icon}><Icon size={22} aria-hidden="true" /></span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="relative py-14 text-white overflow-hidden">
-          <div className={containerPadding}>
-            <div className="bg-black/30 backdrop-blur-sm rounded-lg p-8 border border-white/20">
-              <div className="text-center mb-10">
-                <h2 className="text-3xl font-bold text-white mb-4">Nasze rozwiązanie – profesjonalne wsparcie</h2>
-                <p className="text-lg text-gray-200 max-w-3xl mx-auto">
-                  Oferujemy Państwu <strong>kompleksową obsługę wpisów i zmian w KRS</strong>, która pozwoli Wam:
-                </p>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {accountantBenefits.map((benefit) => {
-                  const Icon = benefit.icon
-                  return (
-                    <div
-                      key={benefit.title}
-                      className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20 hover:bg-white/15 transition-all"
-                    >
-                      <div className="flex items-start space-x-4">
-                        <div className="text-amber-300 mt-1">
-                          <Icon className="h-8 w-8" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <h3 className="text-xl font-semibold mb-3 text-white">{benefit.title}</h3>
-                          <p className="text-gray-200">{benefit.description}</p>
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="relative py-14 text-white overflow-hidden">
-          <div className={containerPadding}>
-            <div className="bg-black/30 backdrop-blur-sm rounded-lg p-8 border border-white/20">
-              <div className="text-center mb-10">
-                <h3 className="text-3xl font-bold text-white mb-5">Dlaczego warto nam zaufać?</h3>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {trustReasons.map((reason) => {
-                  const Icon = reason.icon
-                  return (
-                    <div
-                      key={reason.title}
-                      className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20 hover:bg-white/15 transition-all"
-                    >
-                      <div className="flex items-start space-x-4">
-                        <div className="text-amber-300 mt-1">
-                          <Icon className="h-8 w-8" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <h3 className="text-xl font-semibold mb-3 text-white">{reason.title}</h3>
-                          <p className="text-gray-200">{reason.description}</p>
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="relative py-14 text-white overflow-hidden">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-black/30 backdrop-blur-sm rounded-lg p-8 border border-white/20">
-              <div className="text-center mb-10">
-                <h2 className="text-3xl font-bold text-white mb-5">Jak wygląda współpraca?</h2>
-                <p className="text-lg text-gray-200 max-w-3xl mx-auto">
-                  Proces współpracy jest prosty i przejrzysty. Oto jak to działa:
-                </p>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                {cooperationProcess.map((step) => (
-                  <div key={step.step} className="text-center">
-                    <div className="w-16 h-16 bg-amber-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                      {step.step}
-                    </div>
-                    <h3 className="text-xl font-semibold mb-3 text-white">{step.title}</h3>
-                    <p className="text-gray-200">{step.description}</p>
+        <section className={styles.section}>
+          <div className={styles.container}>
+            <h3 className={styles.sectionTitle}>Dlaczego warto nam zaufać?</h3>
+            <div className={styles.reasons}>
+              {trustReasons.map(({ icon: Icon, title, description }) => (
+                <div key={title} className={styles.reason}>
+                  <span className={styles.icon}><Icon size={22} aria-hidden="true" /></span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
+        <section className={styles.warm}>
+          <div className={styles.container}>
+            <h2>Jak wygląda współpraca?</h2>
+            <p>Proces współpracy jest prosty i przejrzysty. Oto jak to działa:</p>
+            <div className={styles.steps}>
+              {cooperationProcess.map((step) => (
+                <div key={step.step} className={styles.step}>
+                  <div className={styles.number}>{step.step}</div>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
-
-      <section className="relative py-14 text-white overflow-hidden">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-black/30 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center">
-            <h2 className="text-3xl font-bold text-white mb-4">
-              Zainteresowany współpracą?
-            </h2>
-            <p className="text-lg text-gray-200 mb-8">
-              Napisz do nas — omówimy warunki i zakres współpracy dopasowany do potrzeb Twojego biura.
-            </p>
-            <InlineContactForm className="w-full" />
+      <section className={styles.contact}>
+        <div className={`${styles.container} ${styles.contactGrid}`}>
+          <div>
+            <h2>Zainteresowany współpracą?</h2>
+            <p>Napisz do nas — omówimy warunki i zakres współpracy dopasowany do potrzeb Twojego biura.</p>
           </div>
+          <div className={styles.contactForm}><InlineContactForm className="w-full" /></div>
         </div>
       </section>
 
-      <Footer className="mt-0" />
+      <Footer className={styles.footer} />
     </div>
   )
 }
