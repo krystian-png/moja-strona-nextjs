@@ -71,9 +71,15 @@ export function podsumuj(r: Raport, dzis: Date): Podsumowanie {
       rada: problem ? 'Sprawdź kody, zanim zmieni je system. Jeśli któryś nie pasuje do działalności spółki, warto wcześniej złożyć własny wniosek.' : 'Możesz poczekać. System sam wpisze nowe odpowiedniki tych kodów.',
       coDalej: problem
         ? ['Porównaj kody z punktu „Na co uważać” z tym, czym spółka faktycznie się zajmuje.', 'Jeśli któryś nie pasuje, wybierz właściwy kod PKD 2025 i sprawdź, czy mieści się w umowie spółki.', 'Złóż wniosek o zmianę wpisu w KRS. ' + oplata(dzis)]
-        : ['Sprawdź, czy kody z tabeli nadal opisują działalność spółki.', 'Jeśli tak, nie musisz składać wniosku z powodu nowej klasyfikacji.'] };
+        : ['Sprawdź, czy kody z tabeli nadal opisują działalność spółki.', 'Jeśli tak, nie musisz składać wniosku w związku z przejściem na PKD 2025.'] };
   }
-  if (r.stan === 'MIESZANY') return { ...baza, tytul: 'Spółka ma w KRS stare i nowe kody PKD',
+  // Stare kody mają w PKD 2025 ten sam numer i tę samą nazwę: nie ma czego wybierać.
+  if (r.stan === 'MIESZANY' && r.wiersze.every((w) => w.skutek === 'JUZ_2025' || tenSamKod(w))) return { ...baza,
+    kolumny: ['Teraz w KRS', 'Odpowiednik w PKD 2025'], tytul: 'Spółka ma w KRS stare i nowe kody PKD',
+    ekran: [`Nowych kodów: ${l.JUZ_2025}. Starych: ${r.wiersze.length - l.JUZ_2025}.`, 'Stare kody mają w PKD 2025 te same numery i nazwy.'],
+    rada: 'Nie musisz wybierać nowych kodów.', przycisk: null,
+    coDalej: ['Sprawdź, czy kody z tabeli opisują działalność spółki.', 'Sprawdź odpis z KRS po automatycznej wymianie. Przepis nie mówi wprost, co system zrobi ze spółką, która zmieniła tylko część kodów.'] };
+  if (r.stan === 'MIESZANY') return { ...baza, kolumny: ['Teraz w KRS', 'Wskazuje klucz GUS'], tytul: 'Spółka ma w KRS stare i nowe kody PKD',
     ekran: [`Nowych kodów: ${l.JUZ_2025}. Starych: ${r.wiersze.length - l.JUZ_2025}.`, 'Zmiana kodów nie jest dokończona.'],
     rada: 'Warto dokończyć zmianę samodzielnie. Przepis o automatycznej zmianie nie mówi wprost, co system zrobi ze spółką, która zmieniła tylko część kodów.',
     coDalej: ['Wybierz kody PKD 2025 w miejsce starych. Tabela pokazuje, co wskazuje klucz GUS.', 'Sprawdź, czy nowe kody mieszczą się w umowie spółki.', 'Złóż wniosek o zmianę wpisu w KRS. ' + oplata(dzis)] };
@@ -100,7 +106,7 @@ export function podsumuj(r: Raport, dzis: Date): Podsumowanie {
   }
   return { ...baza, kolumny: ['Było', 'Jest'], tytul: 'Spółka ma już w KRS kody PKD 2025',
     ekran: [z ? `Zmieniono je na wniosek, wpisem z ${z.dataWpisu} r.` : 'Wszystkie kody wpisano według nowej klasyfikacji.'],
-    rada: 'Z powodu nowej klasyfikacji nie musisz nic robić.',
+    rada: 'W związku z przejściem na PKD 2025 nie musisz już nic robić.',
     tabela: z ? [...z.bylo.map((k) => ({ bylo: k.symbol, byloNazwa: zdanie(k.nazwa), jest: k.nastepca ?? 'usunięty', jestNazwa: zdanie(z.jest.find((x) => x.symbol === k.nastepca)?.nazwa ?? '') })),
       ...obecne.filter((x) => !z.bylo.some((k) => k.nastepca === x.jest))] : obecne,
     uwagi: [], przycisk: null, coDalej: ['Zmień kody dopiero wtedy, gdy zmieni się działalność spółki.'] };

@@ -14,12 +14,12 @@ import styles from "./pkd.module.css"
 
 const pagePath = "/uslugi/zmiana-kodow-pkd"
 const pageUrl = `${siteUrl}${pagePath}`
-const description = "Po 31 grudnia 2026 r. system KRS sam wymieni kody PKD w dziale 3 rejestru. Sprawdź w wyszukiwarce, jaki kod dostanie Twoja spółka."
+const description = "Okres przejściowy PKD minął 31 grudnia 2026 r. Sprawdź, jaki kod PKD 2025 zastępuje stary kod Twojej spółki i kiedy warto poprawić wpis w KRS."
 
 const faqItems = [
   { question: 'Czy KRS automatycznie zmieni kody PKD 2007 na PKD 2025?', answer: 'Tak. Po zakończeniu okresu przejściowego kody w dziale 3 rejestru wymienia system teleinformatyczny KRS, bez wniosku spółki i bez opłaty (art. 20e ust. 1 ustawy o KRS). Warto to odróżnić od tego, co dzieje się w rejestrze REGON i w CEIDG — tam obowiązują odrębne przepisy i odrębne terminy. Wymiana w KRS nie obejmuje działalności pożytku publicznego (art. 20e ust. 2 ustawy o KRS).' },
   { question: 'Co stanie się z kodami PKD po 31 grudnia 2026 r.?', answer: 'Zależy od tego, jaki kod figuruje w dziale 3. Jeżeli odpowiada mu dokładnie jeden kod PKD 2025, system podmienia go jeden do jednego. Jeżeli zakres kodu rozdzielono między kilka kodów, system wpisuje ten wskazany w kluczu interpretacyjnym. Jeżeli nie odpowiada mu żaden, kod zostaje wykreślony bez wpisania nowego. Kody wpisane na poziomie działu albo grupy, przy których klucze nie wskazują jednego odpowiednika, system wykreśli bez wpisania nowych. Dotyczy to 112 kodów.' },
-  { question: 'Czy muszę zmienić kody PKD do końca 2026 r.?', answer: 'Nie ma obowiązku złożenia wniosku wyłącznie w tym celu — po terminie system dokona wymiany sam. Okres przejściowy jest natomiast jedynym momentem, w którym o doborze kodów decyduje spółka, a nie klucz interpretacyjny. Osobna sytuacja dotyczy spółek, które w tym okresie i tak składają wniosek dotyczący przedmiotu działalności: te muszą posłużyć się już klasyfikacją PKD 2025 (§ 2 ust. 3 rozporządzenia Rady Ministrów z dnia 18 grudnia 2024 r.).' },
+  { question: 'Czy po 1 stycznia 2027 r. muszę sam zmienić kody PKD?', answer: 'Nie ma obowiązku składania wniosku tylko po to, żeby zamienić stare kody na nowe. Wymienia je system. Wniosek jest potrzebny, gdy nowe kody nie opisują działalności spółki. Jeżeli system wykreślił działalność przeważającą i nie wpisał nowej, spółka zgłasza ją przy pierwszym wniosku o zmianę wpisu, nie później niż w terminie pięciu lat (art. 22 ust. 2 ustawy o KRS).' },
   { question: 'Gdzie sprawdzę, jakie kody PKD ma moja spółka?', answer: 'Kody figurują w dziale 3 wpisu w rejestrze przedsiębiorców. Znajdziesz je w aktualnym odpisie z KRS, który można bezpłatnie pobrać w Portalu Rejestrów Sądowych. Wystarczy przepisać kod do wyszukiwarki na tej stronie, żeby zobaczyć, co się z nim stanie.' },
   { question: 'Jak sprawdzić, jaki kod PKD 2025 odpowiada mojemu staremu kodowi?', answer: 'Odpowiedniki wynikają z kluczy przejścia opublikowanych przy rozporządzeniu PKD 2025. Możesz je sprawdzić w wyszukiwarce na tej stronie — obsługuje kody na każdym poziomie, od samego działu (43) przez grupę (43.1) i klasę (43.11) po pełny kod (43.11.Z). Pokazuje wszystkie odpowiedniki oraz ten, który wpisze system, jeżeli klucze go wskazują.' },
   { question: 'Co to jest klucz interpretacyjny PKD?', answer: 'Gdy zakres jednego kodu PKD 2007 rozdzielono między kilka kodów PKD 2025, w kluczach przejścia jeden z nich bywa wskazany jako uproszczona relacja jeden do jednego. To właśnie klucz interpretacyjny. Powstał po to, żeby automatyczna konwersja mogła się odbyć bez udziału człowieka. Nie jest oceną, który kod jest właściwy dla konkretnej spółki. Występuje wyłącznie przy kodach na poziomie klasy i podklasy — przy kodach na poziomie działu i grupy klucze takiego wskazania nie zawierają.' },
@@ -27,11 +27,10 @@ const faqItems = [
   { question: 'Czy system może wpisać niewłaściwy kod PKD?', answer: 'Może wpisać kod, który nie odpowiada faktycznej działalności spółki. Nie jest to błąd — przy kodach na poziomie klasy i podklasy system działa dokładnie zgodnie z kluczem interpretacyjnym. Rzecz w tym, że klucz przygotowano na potrzeby masowej konwersji, a nie oceny pojedynczej spółki, a sąd rejestrowy przy automatycznej wymianie nie bada, czym spółka się zajmuje. Przy 112 kodach na poziomie działu i grupy klucze nie wskazują odpowiednika, więc system wykreśli je bez wpisania nowych.' },
   { question: 'Ile kodów PKD można ujawnić w KRS?', answer: 'Nie więcej niż dziesięć pozycji, w tym jedną działalność przeważającą określoną na poziomie podklasy (art. 40 pkt 1 ustawy o KRS). To limit dotyczący rejestru, nie umowy spółki — w umowie przedmiot działalności może być określony znacznie szerzej.' },
   { question: 'Co, jeżeli prawidłowych kodów PKD 2025 wyjdzie więcej niż dziesięć?', answer: 'W rejestrze można ujawnić maksymalnie dziesięć pozycji (art. 40 pkt 1 ustawy o KRS), więc trzeba wybrać. Pierwszeństwo mają działalność przeważająca oraz te rodzaje działalności, które są regulowane albo wymagają wpisu do rejestrów branżowych. Wybór nie jest ostateczny — pozostałe kody można ujawnić przy kolejnym wniosku o zmianę wpisu.' },
-  { question: 'Ile kosztuje zmiana PKD w KRS?', answer: 'Wniosek dotyczący wymiany kodów PKD 2007 na PKD 2025, złożony do 31 grudnia 2026 r., jest zwolniony z opłaty sądowej (art. 20e ust. 3 ustawy o KRS). Standardowa opłata za zmianę wpisu w rejestrze przedsiębiorców wynosi 250 zł. Cenę naszej obsługi podajemy w opisie usługi na tej stronie.' },
-  { question: 'Czy zmiana PKD do końca 2026 r. jest bez opłaty sądowej?', answer: 'Tak, jeżeli wniosek dotyczy wymiany dotychczasowych kodów PKD 2007 na odpowiadające im kody PKD 2025 i został złożony do 31 grudnia 2026 r. (art. 20e ust. 3 ustawy o KRS). Zwolnienie dotyczy samej wymiany kodów — jeżeli przy okazji zgłaszasz inne zmiany w rejestrze, do tych zmian stosuje się zasady ogólne.' },
+  { question: 'Ile kosztuje zmiana PKD w KRS?', answer: 'Opłata sądowa za zmianę wpisu w rejestrze przedsiębiorców wynosi 250 zł. Zwolnienie dla wymiany starych kodów na nowe obejmowało wnioski złożone do 31 grudnia 2026 r. Cenę naszej obsługi podajemy w opisie usługi na tej stronie.' },
   { question: 'Czy przy zmianie PKD trzeba zmieniać umowę spółki?', answer: 'Nie zawsze. W rejestrze ujawnia się maksymalnie dziesięć kodów, natomiast umowa spółki określa przedmiot działalności zwykle znacznie szerzej. Jeżeli kody, które chcesz ujawnić, mieszczą się w przedmiocie działalności wynikającym z umowy, wystarczy zgłoszenie zmiany wpisu. Zmiana umowy jest konieczna dopiero wtedy, gdy nowe kody wykraczają poza to, co umowa przewiduje.' },
   { question: 'Czy do zmiany PKD potrzebny jest notariusz?', answer: 'Do samego zgłoszenia zmiany kodów w rejestrze — nie. Notariusz wchodzi w grę dopiero wtedy, gdy konieczna okazuje się zmiana umowy spółki: w spółce z o.o. uchwała o zmianie umowy wymaga protokołu sporządzonego przez notariusza (art. 255 § 3 KSH). Wyjątkiem jest zmiana dokonywana przy użyciu wzorca umowy w systemie S24, jeżeli spółka spełnia warunki tego trybu.' },
-  { question: 'Czy mogę zmienić PKD przy okazji innego wniosku do KRS?', answer: 'Tak — i w wielu przypadkach właśnie tak trzeba. Spółka, która w okresie przejściowym składa wniosek dotyczący przedmiotu działalności, ma obowiązek posłużyć się już klasyfikacją PKD 2025 (§ 2 ust. 3 rozporządzenia Rady Ministrów z dnia 18 grudnia 2024 r.). Jeżeli planujesz zmianę zarządu, adresu albo umowy spółki, warto uporządkować kody przy tej samej okazji.' },
+  { question: 'Czy mogę zmienić PKD przy okazji innego wniosku do KRS?', answer: 'Tak. Kody zgłasza się już według PKD 2025. Jeżeli planujesz zmianę zarządu, adresu albo umowy spółki, warto uporządkować kody przy tej samej okazji.' },
 ]
 
 const schemas = [
@@ -45,11 +44,11 @@ const schemas = [
 ]
 
 export const metadata: Metadata = {
-  title: "Zmiana kodów PKD w KRS – sprawdź, co wpisze system",
+  title: "Zmiana kodów PKD w KRS po reformie PKD 2025",
   description,
   alternates: { canonical: pageUrl },
-  openGraph: { title: "Zmiana kodów PKD w KRS – sprawdź, co wpisze system | ZmianaKRS", description, url: pageUrl, siteName: brandName, images: [{ url: `${siteUrl}/images/krs-services.png`, width: 1200, height: 630, alt: "Zmiana kodów PKD w KRS" }] },
-  twitter: { card: "summary_large_image", title: "Zmiana kodów PKD w KRS – sprawdź, co wpisze system | ZmianaKRS", description, images: [`${siteUrl}/images/krs-services.png`] },
+  openGraph: { title: "Zmiana kodów PKD w KRS po reformie PKD 2025 | ZmianaKRS", description, url: pageUrl, siteName: brandName, images: [{ url: `${siteUrl}/images/krs-services.png`, width: 1200, height: 630, alt: "Zmiana kodów PKD w KRS" }] },
+  twitter: { card: "summary_large_image", title: "Zmiana kodów PKD w KRS po reformie PKD 2025 | ZmianaKRS", description, images: [`${siteUrl}/images/krs-services.png`] },
 }
 
 export default function ZmianaKodowPkdPage() {
@@ -61,10 +60,10 @@ export default function ZmianaKodowPkdPage() {
       <main>
         <section className={styles.hero}>
           <div className={styles.container}>
-              <h1>Po 31 grudnia 2026 r. system KRS sam wymieni kody PKD Twojej spółki</h1>
+              <h1>Okres przejściowy PKD minął. Sprawdź kody swojej spółki w KRS</h1>
               <div className={styles.intro}>
-              <p>Wymiana nastąpi bez wniosku spółki i bez badania, czym spółka faktycznie się zajmuje. Przy 455 kodach PKD 2007 zakres został w nowej klasyfikacji rozdzielony między kilka kodów — wtedy system wybiera jeden z nich za spółkę. Przy 112 z nich klucze przejścia w ogóle nie wskazują, który to ma być.</p>
-              <p>Zobacz, co stanie się ze starymi kodami PKD Twojej spółki po 31 grudnia 2026 r. Wpisz kod z odpisu z KRS — wyszukiwarka pokaże, na jaki kod PKD 2025 zostanie zamieniony albo czy zostanie wykreślony bez zastąpienia.</p>
+              <p>Po 31 grudnia 2026 r. stare kody PKD wymienia system KRS, bez wniosku spółki i bez badania, czym spółka faktycznie się zajmuje. Przy 455 kodach PKD 2007 zakres został w nowej klasyfikacji rozdzielony między kilka kodów — wtedy system wybiera jeden z nich za spółkę. Przy 112 z nich klucze przejścia w ogóle nie wskazują, który to ma być.</p>
+              <p>Wpisz numer KRS, a wyszukiwarka sprawdzi wszystkie kody spółki i przygotuje raport PDF. Możesz też sprawdzić jeden kod z odpisu: zobaczysz, na jaki kod PKD 2025 jest zamieniany albo czy jest wykreślany bez zastąpienia.</p>
               </div>
               <div id="wyszukiwarka" className={styles.lookup}><WyszukiwarkaPkd stara={<PkdLookup />} /></div>
               <p className={styles.disclaimer}>Wynik automatycznej aktualizacji PKD 2007 → PKD 2025 w Krajowym Rejestrze Sądowym. Obliczony na podstawie kluczy przejścia opublikowanych przez Główny Urząd Statystyczny — dla kodu na każdym poziomie, od samego działu po pełny numer. Narzędzie ma charakter informacyjny i nie zastępuje analizy konkretnego przypadku.</p>
@@ -122,8 +121,8 @@ export default function ZmianaKodowPkdPage() {
         </div></section>
 
         <section className={styles.warm}><div className={`${styles.container} ${styles.text}`}><div className={styles.two}>
-            <div className={styles.card}><h2>Do 31 grudnia 2026 r. wybierasz Ty</h2><p>Po zakończeniu okresu przejściowego kody w dziale 3 wymienia system, na podstawie kluczy przejścia (art. 20e ust. 1 ustawy o KRS). Wcześniej decyzja należy do spółki.</p></div>
-            <div className={styles.card}><h2>Wniosek jest teraz bez opłaty sądowej</h2><p>Wniosek o wymianę kodów PKD 2007 na PKD 2025 złożony do 31 grudnia 2026 r. nie podlega opłacie sądowej (art. 20e ust. 3 ustawy o KRS). Późniejsza korekta wpisu to już zwykła zmiana danych w rejestrze.</p></div>
+            <div className={styles.card}><h2>System wpisał niewłaściwy kod? Możesz go zmienić</h2><p>Jeżeli kod wpisany przez system nie opisuje działalności spółki, złóż wniosek o zmianę wpisu w KRS i wskaż właściwy kod.</p></div>
+            <div className={styles.card}><h2>Wniosek o zmianę kodów PKD podlega opłacie</h2><p>Zwolnienie z opłaty sądowej obejmowało wnioski o wymianę kodów PKD 2007 na PKD 2025 złożone do 31 grudnia 2026 r. (art. 20e ust. 3 ustawy o KRS). Standardowa opłata za zmianę wpisu w rejestrze przedsiębiorców wynosi 250 zł.</p></div>
           </div></div></section>
 
         <section className={styles.section}><div className={`${styles.container} ${styles.text}`}>

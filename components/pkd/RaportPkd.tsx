@@ -13,11 +13,11 @@ export default function RaportPkd({ raport }: { raport: Raport }) {
   async function pobierz() {
     setCzeka(true); setBlad(false);
     try {
-      const [pm, vfs]: any[] = await Promise.all([import('pdfmake/build/pdfmake'), import('pdfmake/build/vfs_fonts')]);
-      const v = vfs.default ?? vfs;
+      const [pm, czcionki]: any[] = await Promise.all([import('pdfmake/build/pdfmake'), import('@/lib/pkd/czcionki.json')]);
+      const v = czcionki.default ?? czcionki;
       const dzis = new Date();
       const blob: Blob = await new Promise((ok) => (pm.default ?? pm)
-        .createPdf(dokumentPdf(raport, podsumuj(raport, dzis), dzis), undefined, undefined, v.pdfMake?.vfs ?? v).getBlob(ok));
+        .createPdf(dokumentPdf(raport, podsumuj(raport, dzis), dzis), undefined, { Inter: { normal: 'Inter-Regular.otf', bold: 'Inter-Bold.otf' } }, v).getBlob(ok));
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = nazwaPliku(raport);

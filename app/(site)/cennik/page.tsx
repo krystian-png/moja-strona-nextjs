@@ -101,7 +101,6 @@ const priceCards: PriceCardProps[] = [
       "Dokumenty i wniosek do KRS",
     ],
     note: "Cena dotyczy jednej spółki, do 10 pozycji PKD w KRS, bez zmiany umowy spółki.",
-    highlight: "Wniosek dotyczący samej wymiany kodów PKD 2007 na PKD 2025, złożony do 31 grudnia 2026 r., jest zwolniony z opłaty sądowej. Zwolnienie nie obejmuje innych zmian zgłaszanych przy tej okazji.",
     href: "/uslugi/zmiana-kodow-pkd",
     linkLabel: "Sprawdź usługę zmiany kodów PKD",
   },
@@ -138,7 +137,6 @@ const priceCards: PriceCardProps[] = [
 const fees = [
   { label: "Opłata sądowa – wniosek o zmianę wpisu w PRS", value: "250 zł" },
   { label: "Opłata sądowa – S24, gdy zmianę wprowadza uchwała na wzorcu", value: "200 zł" },
-  { label: "Wniosek o samą wymianę kodów PKD 2007 na PKD 2025, złożony do 31 grudnia 2026 r.", value: "0 zł" },
   { label: "Opłata skarbowa od pełnomocnictwa, jeśli podlega opłacie", value: "17 zł" },
   { label: "Notariusz", value: "zależnie od czynności" },
   { label: "Ogłoszenie wpisu w Monitorze Sądowym i Gospodarczym", value: "0 zł" },
@@ -163,7 +161,7 @@ const steps = [
 const faq = [
   {
     question: "Jakie dodatkowe koszty mogą pojawić się przy zmianie wpisu w KRS?",
-    answer: "Zwykle opłata sądowa: 250 zł w PRS albo 200 zł w S24, gdy zmianę wprowadza uchwała na wzorcu. Jeśli pełnomocnictwo podlega opłacie skarbowej, dochodzi 17 zł. Przy czynnościach notarialnych płacisz też notariuszowi. Wniosek dotyczący samej wymiany kodów PKD 2007 na PKD 2025, złożony do 31 grudnia 2026 r., jest zwolniony z opłaty sądowej.",
+    answer: "Zwykle opłata sądowa: 250 zł w PRS albo 200 zł w S24, gdy zmianę wprowadza uchwała na wzorcu. Jeśli pełnomocnictwo podlega opłacie skarbowej, dochodzi 17 zł. Przy czynnościach notarialnych płacisz też notariuszowi.",
   },
   {
     question: "Czy mogę zlecić kilka zmian jednocześnie?",
