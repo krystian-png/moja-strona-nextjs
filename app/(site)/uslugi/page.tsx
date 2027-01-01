@@ -105,7 +105,7 @@ const mainServices: MainService[] = [
 const urgentService = {
   title: "Zmiana kodów PKD w KRS",
   description:
-    "Po 31 grudnia 2026 r. system wymieni kody sam — a przy części z nich wybierze za spółkę. Sprawdź w wyszukiwarce, co dostanie Twoja spółka.",
+    "Sprawdzimy kody PKD Twojej spółki w KRS i zgłosimy potrzebną zmianę.",
   price: "799 zł netto",
   icon: FileSearch,
 }

@@ -46,7 +46,7 @@ const serviceCards = [
   },
   {
     title: "Zmiana kodów PKD w KRS",
-    description: "Sprawdzimy, jakie kody PKD 2025 wpisze system po 31 grudnia 2026 r., i zgłosimy potrzebną zmianę do KRS.",
+    description: "Sprawdzimy kody PKD Twojej spółki w KRS i zgłosimy potrzebną zmianę.",
     href: "/uslugi/zmiana-kodow-pkd",
     ariaLabel: "Zmiana kodów PKD w KRS – usługa obsługi wniosku KRS",
     icon: ListChecks,

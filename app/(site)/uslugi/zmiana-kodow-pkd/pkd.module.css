@@ -26,7 +26,6 @@
 .hero h1 { max-width: 20em; font-size: clamp(2.125rem, 3.6vw, 3.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; margin-bottom: 24px; }
 .intro { display: grid; gap: 16px; margin-bottom: 32px; }
 .lookup { position: relative; z-index: 1; font-size: 1rem; line-height: 1.5; }
-.lookup > div { border: 1px solid var(--line); }
 .disclaimer { max-width: 100ch; margin-top: 20px; font-size: .9375rem; line-height: 1.55; }
 
 /* Tekst */

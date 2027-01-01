@@ -372,7 +372,7 @@ export default function PkdLookup() {
               ))}
             </ul>
             {!showAll && match.t.length > 5 && <button type="button" onClick={() => setShowAll(true)} className={`${secondaryButton} mt-3`}>Pokaż wszystkie ({match.t.length})</button>}
-            <p className="mt-4 rounded-lg border border-amber-300 bg-amber-100 p-4 leading-relaxed">Jeżeli nie złożysz wniosku do 31 grudnia 2026 r., system wpisze <span className="font-mono font-bold">{match.i}</span> – {data.n[match.i]}.</p>
+            <p className="mt-4 rounded-lg border border-amber-300 bg-amber-100 p-4 leading-relaxed">W miejsce tego kodu system wpisuje <span className="font-mono font-bold">{match.i}</span> – {data.n[match.i]}.</p>
             <p className="mt-4 leading-relaxed">Klucze przejścia wskazują ten jeden kod na potrzeby automatycznej wymiany. Wybór jest techniczny — wynika z tabeli, a nie z tego, czym spółka się zajmuje.</p>
             <p className="mt-4 leading-relaxed">Na podstawie odpisu z KRS i informacji o działalności Twojej spółki sprawdzimy wszystkie kody ujawnione w dziale 3, zaproponujemy odpowiadające im kody PKD 2025, sprawdzimy pokrycie w umowie spółki i złożymy wniosek do sądu rejestrowego.</p>
             {isMarker && <p className="mt-4 border-t border-amber-300 pt-4">Ten kod nie ma swojego numeru w klasyfikacji PKD 2025. Jego obecność w dziale 3 oznacza, że <strong>przedmiot działalności ujawniony w rejestrze nie był aktualizowany</strong> od wejścia w życie nowej klasyfikacji. Nie mówi to nic o pozostałych danych spółki w KRS.</p>}
@@ -411,7 +411,7 @@ export default function PkdLookup() {
             <p className="mt-4 rounded-lg border border-red-300 bg-red-100 p-4 font-semibold">Klucze przejścia nie wskazują, który z nich ma zostać wpisany. W takiej sytuacji system wykreśla pozycję z rejestru i nie wpisuje w jej miejsce żadnego kodu.</p>
             <p className="mt-4 leading-relaxed">Zgodnie z mechanizmem automatycznej aktualizacji w KRS, jeżeli dla starego kodu nie ma ani relacji jednoznacznej, ani wskazanej relacji interpretacyjnej, dotychczasowy wpis ma zostać wykreślony bez wpisania w jego miejsce któregokolwiek z możliwych kodów PKD 2025.</p>
             <p className="mt-4 leading-relaxed">Dotyczy to 112 kodów zapisanych na poziomie działu albo grupy. Wskazanie, który kod wpisać, występuje wyłącznie przy kodach na poziomie klasy i przy kodach pełnych.</p>
-            <p className="mt-4 leading-relaxed">Jeżeli złożysz wniosek do 31 grudnia 2026 r., sam decydujesz, jaki kod znajdzie się w rejestrze. Po tej dacie pozycja zniknie, a jej przywrócenie będzie wymagało osobnego, płatnego wniosku.</p>
+            <p className="mt-4 leading-relaxed">Jeżeli spółka prowadzi tę działalność, może złożyć wniosek o zmianę wpisu i wskazać właściwy kod. Taki wniosek podlega opłacie sądowej.</p>
             {isMarker && <p className="mt-4 border-t border-red-300 pt-4">Ten kod nie ma swojego numeru w klasyfikacji PKD 2025. Jego obecność w dziale 3 oznacza, że <strong>przedmiot działalności ujawniony w rejestrze nie był aktualizowany</strong> od wejścia w życie nowej klasyfikacji. Nie mówi to nic o pozostałych danych spółki w KRS.</p>}
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <a href="#wycena" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-orange-600 px-4 py-2.5 text-center font-bold text-white transition hover:bg-orange-500">Zleć zmianę kodów PKD w KRS — 799 zł netto</a>
